@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Line — Link your accounts</title>
+<meta name="description" content="Link your social media accounts to Red Line.">
+<link rel="alternate" hreflang="en" href="https://red-line.ca/connect.html">
+<link rel="alternate" hreflang="fr" href="https://ligne-rouge.ca/connexion.html">
+<meta property="og:title" content="Red Line — Link your accounts">
+<meta property="og:description" content="Link your social media accounts to Red Line.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_CA">
+<meta property="og:site_name" content="Red Line">
+<meta property="og:url" content="https://red-line.ca/connect.html">
+<meta property="og:image" content="https://red-line.ca/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A lone person facing an angry crowd, separated by a red line. Between what we think and what we post, there’s a line.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#C8102E}a:hover{color:#8A0B20}
+.rl-btn:hover{background:#8A0B20 !important}
+button{font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc">
+
+<div style="font-family: Inter, system-ui, sans-serif; color: #111111; background: #FFFFFF; min-height: 100vh">
+<div role="note" style="background: #111111; color: #FFFFFF; font-size: 13px; padding: 8px 20px; text-align: center">Demo mockup · no account is actually linked · nothing is saved or sent</div>
+
+<header style="border-bottom: 1px solid #D9D9D9">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<a href="index.html" aria-label="red-line.ca, home" style="display: flex; align-items: center; text-decoration: none"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.02em; color: #111111">red<span style="color: #C8102E">—</span>line</span></a>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center">
+<span style="font-size: 14px; color: #5E5E5E">Step 1 of 2 · Linking accounts</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; min-height: 44px"><a href="https://ligne-rouge.ca/connexion.html" lang="fr" hreflang="fr" aria-label="Version française" style="color: #5E5E5E; text-decoration: none; padding: 10px 4px">FR</a><span aria-hidden="true" style="color: #BDBDBD">|</span><span aria-current="true" style="color: #111111">EN</span></span>
+<a href="index.html" style="min-height: 44px; padding: 0 16px; display: flex; align-items: center; gap: 8px; border: 1.5px solid #C8102E; background: #FFFFFF; color: #C8102E; font-weight: 700; font-size: 15px; text-decoration: none; border-radius: 8px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>Exit demo</a>
+</div>
+</div>
+</header>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 96px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+
+<div style="flex: 999 1 560px; min-width: 0">
+<h1 style="margin: 0 0 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(36px, 4.5vw, 56px); line-height: 1.06; letter-spacing: -0.02em">Hello Collette. Which accounts do you want to protect?</h1>
+<p style="margin: 0 0 36px; font-size: 18px; line-height: 1.55; color: #2B2B2B; max-width: 620px">Red Line asks for read-only access. We never post anything, reply to anyone or delete anything without your consent.</p>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{ platforms }}" as="p" hint-placeholder-count="5">
+<div style="background: #FFFFFF; border: 1px solid {{ p.border }}; padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; border-radius: 12px">
+<span aria-hidden="true" style="width: 44px; height: 44px; background: #111111; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px">{{ p.initial }}</span>
+<div style="flex: 1 1 200px; min-width: 0">
+<div style="font-weight: 600; font-size: 17px">{{ p.name }}</div>
+<div style="font-size: 14px; color: #5E5E5E; margin-top: 2px">{{ p.detail }}</div>
+</div>
+<button type="button" onClick="{{ p.toggle }}" style="min-height: 44px; padding: 0 18px; font-weight: 600; font-size: 15px; border: 1px solid {{ p.btnBorder }}; background: {{ p.btnBg }}; color: {{ p.btnColor }}; border-radius: 8px">{{ p.btnLabel }}</button>
+</div>
+</sc-for>
+</div>
+
+<section aria-labelledby="vague-titre" style="margin-top: 28px; border: 1px solid #D6D6D6; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 16px; align-items: flex-start; justify-content: space-between">
+<div><h2 id="vague-titre" style="margin: 0 0 6px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px">Wave alerts</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #2B2B2B">Get notified as soon as a wave of hateful messages begins, along with the post that triggered it.</p></div>
+<button type="button" role="switch" aria-checked="{{ wave.checked }}" aria-label="Wave alerts" onClick="{{ wave.toggle }}" style="flex-shrink: 0; min-width: 72px; min-height: 44px; border: 1px solid #111111; background: {{ wave.bg }}; color: {{ wave.color }}; font-weight: 700; font-size: 13px; border-radius: 8px">{{ wave.state }}</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<label for="c-seuil" style="font-size: 14px; font-weight: 700">Alert me when it’s</label>
+<select id="c-seuil" value="{{ waveLevel }}" onChange="{{ pickWave }}" style="font: inherit; font-size: 15px; min-height: 44px; padding: 0 12px; border: 1px solid #111111; border-radius: 8px; background: #FFFFFF; color: #111111"><option value="3">3 times more than usual</option><option value="5">5 times more than usual</option><option value="10">10 times more than usual</option></select>
+</div>
+</section>
+
+<section id="equipe" aria-labelledby="equipe-titre" style="margin-top: 28px; border: 1px solid #D6D6D6; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div><h2 id="equipe-titre" style="margin: 0 0 6px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px">Your team</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #2B2B2B">A researcher, a press attaché or a manager can check the dashboard for you. You choose what each person sees.</p></div>
+<sc-for list="{{ team }}" as="tm" hint-placeholder-count="1">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; border-top: 1px solid #D9D9D9; padding-top: 12px">
+<div><div style="font-weight: 700; font-size: 15px">{{ tm.name }}</div><div style="font-size: 14px; color: #5E5E5E">{{ tm.role }}</div></div>
+<button type="button" onClick="{{ tm.remove }}" style="min-height: 44px; padding: 0 14px; border: 1px solid #D9D9D9; background: #FFFFFF; color: #111111; font-weight: 600; font-size: 14px; border-radius: 8px">Remove access</button>
+</div>
+</sc-for>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; border-top: 1px solid #D9D9D9; padding-top: 14px">
+<div style="flex: 2 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="c-membre" style="font-size: 14px; font-weight: 700">Name or email</label><input id="c-membre" type="text" style="font: inherit; font-size: 15px; min-height: 44px; padding: 0 12px; border: 1px solid #111111; border-radius: 8px"></div>
+<div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 6px"><label for="c-role" style="font-size: 14px; font-weight: 700">Access</label><select id="c-role" style="font: inherit; font-size: 15px; min-height: 44px; padding: 0 12px; border: 1px solid #111111; border-radius: 8px; background: #FFFFFF"><option>Read-only</option><option>Full management</option><option>Serious threats only</option></select></div>
+<button type="button" onClick="{{ invite }}" style="min-height: 44px; padding: 0 18px; border: 1px solid #111111; background: #111111; color: #FFFFFF; font-weight: 700; font-size: 15px; border-radius: 8px">Invite</button>
+</div>
+</section>
+
+<section aria-labelledby="pause-titre" style="margin-top: 28px; border: 1px solid #D6D6D6; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 16px; align-items: flex-start; justify-content: space-between">
+<div><h2 id="pause-titre" style="margin: 0 0 6px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px">Pause mode</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #2B2B2B">During a difficult time, everything is hidden and nothing disturbs you. Red Line keeps watch, and your trusted person is still alerted to serious threats.</p></div>
+<button type="button" role="switch" aria-checked="{{ pause.checked }}" aria-label="Pause mode" onClick="{{ pause.toggle }}" style="flex-shrink: 0; min-width: 72px; min-height: 44px; border: 1px solid #111111; background: {{ pause.bg }}; color: {{ pause.color }}; font-weight: 700; font-size: 13px; border-radius: 8px">{{ pause.state }}</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<label for="c-duree" style="font-size: 14px; font-weight: 700">Duration</label>
+<select id="c-duree" style="font: inherit; font-size: 15px; min-height: 44px; padding: 0 12px; border: 1px solid #111111; border-radius: 8px; background: #FFFFFF; color: #111111"><option>24 hours</option><option selected>3 days</option><option>1 week</option><option>Until I turn it off</option></select>
+</div>
+</section>
+</div>
+
+<aside style="flex: 1 1 360px; min-width: 0; background: #FFFFFF; color: #111111; border: 1px solid #D6D6D6; padding: 28px; display: flex; flex-direction: column; gap: 22px; border-radius: 12px">
+<div>
+<h2 style="margin: 0 0 6px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px">What you want to see</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5E5E5E">Comments at or above this level will be hidden from your feed. You can still view them in Red Line.</p>
+</div>
+<div role="group" aria-label="Hiding threshold" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ thresholds }}" as="t" hint-placeholder-count="5">
+<button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.pressed }}" style="min-height: 64px; border: 1px solid {{ t.border }}; background: {{ t.bg }}; color: #111111; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: 8px">
+<span aria-hidden="true" style="display: flex; gap: 2px"><sc-for list="{{ t.bars }}" as="b" hint-placeholder-count="5"><span style="width: 4px; height: 16px; background: {{ b.color }}"></span></sc-for></span>
+<span style="font-size: 13px; font-weight: 600">{{ t.n }}+</span>
+</button>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #111111; font-weight: 600">{{ thresholdText }}</p>
+<div style="border: 1.5px solid #1E7A46; background: #EEF7F1; padding: 18px; display: flex; flex-direction: column; gap: 12px; border-radius: 12px">
+<div style="display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="22" height="20" viewBox="0 0 24 22"><path d="M12 21 C 5 15.5 2 12.3 2 8.3 C 2 5.3 4.3 3 7.2 3 C 9.2 3 10.9 4.1 12 5.8 C 13.1 4.1 14.8 3 16.8 3 C 19.7 3 22 5.3 22 8.3 C 22 12.3 19 15.5 12 21 Z" fill="#1E7A46"></path></svg><h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px">Green hearts</h2></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #2B2B2B">Kind messages get a green heart. Choose what Red Line does with them.</p>
+<sc-for list="{{ heartOpts }}" as="ho" hint-placeholder-count="2">
+<div style="display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; border-top: 1px solid #B9DCC6; padding-top: 12px">
+<div style="min-width: 0">
+<div style="font-weight: 700; font-size: 15px">{{ ho.title }}</div>
+<div style="font-size: 14px; line-height: 1.45; color: #2B2B2B; margin-top: 2px">{{ ho.text }}</div>
+</div>
+<button type="button" role="switch" aria-checked="{{ ho.checked }}" aria-label="{{ ho.title }}" onClick="{{ ho.toggle }}" style="flex-shrink: 0; min-width: 72px; min-height: 44px; border: 1.5px solid #1E7A46; background: {{ ho.bg }}; color: {{ ho.color }}; font-weight: 700; font-size: 13px; border-radius: 8px">{{ ho.state }}</button>
+</div>
+</sc-for>
+</div>
+<div style="border-top: 1px solid #D9D9D9; padding-top: 20px">
+<h2 style="margin: 0 0 10px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px">Threat alert (levels 4 and 5)</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5E5E5E">Text message to you and a trusted person: [TRUSTED PERSON’S NAME].</p>
+</div>
+<p style="margin: 0; font-size: 14px; color: #5E5E5E">{{ summary }}</p>
+<a class="rl-btn" href="dashboard.html" style="background: #C8102E; color: #FFFFFF; text-decoration: none; padding: 16px 20px; font-weight: 600; font-size: 17px; text-align: center; border-radius: 8px">Start the analysis</a>
+</aside>
+
+</main>
+</div>
+</template>
+<script src="dc.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { on: { instagram: true, facebook: true, x: false, tiktok: false, youtube: false }, threshold: 1, hearts: { top: true, digest: true }, wave: true, waveLevel: '5', pause: false, team: [['Julie Tremblay', 'Researcher · read-only']] };
+  }
+  renderVals() {
+    var self = this;
+    var on = this.state.on;
+    var list = [
+      { id: 'instagram', name: 'Instagram', initial: 'I', detail: 'Comments and direct messages' },
+      { id: 'facebook', name: 'Facebook', initial: 'F', detail: 'Public page comments' },
+      { id: 'x', name: 'X', initial: 'X', detail: 'Replies and mentions' },
+      { id: 'tiktok', name: 'TikTok', initial: 'T', detail: 'Video comments' },
+      { id: 'youtube', name: 'YouTube', initial: 'Y', detail: 'Video and livestream comments' }
+    ];
+    var count = 0;
+    var platforms = list.map(function (p) {
+      var c = !!on[p.id];
+      if (c) count++;
+      return Object.assign({}, p, {
+        detail: c ? 'Connected · read-only' : p.detail,
+        border: c ? '#C8102E' : '#D9D9D9',
+        btnLabel: c ? 'Disconnect' : 'Connect',
+        btnBg: c ? '#FFFFFF' : '#111111',
+        btnColor: c ? '#111111' : '#FFFFFF',
+        btnBorder: c ? '#111111' : '#111111',
+        toggle: function () {
+          var next = Object.assign({}, self.state.on);
+          next[p.id] = !next[p.id];
+          self.setState({ on: next });
+        }
+      });
+    });
+    var th = this.state.threshold;
+    var thresholds = [1, 2, 3, 4, 5].map(function (n) {
+      var bars = [];
+      for (var i = 0; i < 5; i++) bars.push({ color: i < n ? '#C8102E' : '#E4E4E4' });
+      var sel = n === th;
+      return { n: n, bars: bars, pressed: sel ? 'true' : 'false', bg: sel ? '#FDECEE' : '#FFFFFF', border: sel ? '#C8102E' : '#D9D9D9', pick: function () { self.setState({ threshold: n }); } };
+    });
+    var texts = {
+      1: 'Hide every comment with one red line or more. Recommended.',
+      2: 'Hide insults and above. Uncalled-for remarks stay visible.',
+      3: 'Hide harassment and above.',
+      4: 'Hide only intimidation and threats.',
+      5: 'Hide only death threats or threats of serious harm.'
+    };
+    var hs = this.state.hearts;
+    var heartOpts = [
+      { id: 'top', title: 'Feature in my feed', text: 'Kind messages rise to the top of your comments.' },
+      { id: 'digest', title: 'Evening digest', text: 'Every evening, a short digest of the day’s loveliest messages.' }
+    ].map(function (o) {
+      var on = !!hs[o.id];
+      return Object.assign({}, o, { checked: on ? 'true' : 'false', state: on ? 'On' : 'Off', bg: on ? '#1E7A46' : '#FFFFFF', color: on ? '#FFFFFF' : '#1E7A46',
+        toggle: function () { var n = Object.assign({}, self.state.hearts); n[o.id] = !n[o.id]; self.setState({ hearts: n }); } });
+    });
+    var sw = function (on, key) { return { checked: on ? 'true' : 'false', state: on ? 'On' : 'Off', bg: on ? '#111111' : '#FFFFFF', color: on ? '#FFFFFF' : '#111111', toggle: function () { var n = {}; n[key] = !self.state[key]; self.setState(n); } }; };
+    var team = this.state.team.map(function (m, i) { return { name: m[0], role: m[1], remove: function () { var t = self.state.team.slice(); t.splice(i, 1); self.setState({ team: t }); } }; });
+    return {
+      wave: sw(this.state.wave, 'wave'), pause: sw(this.state.pause, 'pause'), waveLevel: this.state.waveLevel,
+      pickWave: function (e) { self.state.waveLevel = e.target.value; },
+      team: team,
+      invite: function () {
+        var n = document.getElementById('c-membre'), r = document.getElementById('c-role');
+        var name = n && n.value.trim();
+        if (!name) { if (n) n.focus(); return; }
+        self.setState({ team: self.state.team.concat([[name, 'Invitation sent · ' + (r ? r.value.toLowerCase() : 'read-only')]]) });
+      },
+      heartOpts: heartOpts,
+      platforms: platforms,
+      thresholds: thresholds,
+      thresholdText: texts[th],
+      summary: count === 0 ? 'No accounts connected yet.' : (count === 1 ? '1 account connected.' : count + ' accounts connected.')
+    };
+  }
+}
+DC.mount(Component);
+</script>
+</body>
+</html>

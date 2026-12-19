@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Line — home</title>
+<meta name="description" content="Red Line, a Quebec non-profit: AI reads and sorts the hate people receive on social media, from one to five red lines.">
+<link rel="alternate" hreflang="en" href="https://red-line.ca/">
+<link rel="alternate" hreflang="fr" href="https://ligne-rouge.ca/">
+<meta property="og:title" content="Red Line — home">
+<meta property="og:description" content="Red Line, a Quebec non-profit: AI reads and sorts the hate people receive on social media, from one to five red lines.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_CA">
+<meta property="og:site_name" content="Red Line">
+<meta property="og:url" content="https://red-line.ca/">
+<meta property="og:image" content="https://red-line.ca/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A lone person facing an angry crowd, separated by a red line. Between what we think and what we post, there’s a line.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#C8102E}a:hover{color:#8A0B20}
+.rl-btn:hover{background:#8A0B20 !important}
+.rl-ghost:hover{background:#111111 !important;color:#FFFFFF !important}
+.rl-hero-text{position:absolute;top:48px;left:max(32px, calc((100% - 1376px) / 2));width:min(44%, 600px)}
+@media (max-width: 900px){.rl-hero-text{position:static;width:auto;padding:40px 24px 0}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc">
+
+<div style="font-family: Inter, system-ui, sans-serif; color: #111111; background: #FFFFFF; min-height: 100vh">
+
+<header style="background: #FFFFFF">
+<div style="max-width: 1376px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<a href="index.html" aria-label="red-line.ca, home" style="display: flex; align-items: center; text-decoration: none"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #111111">red<span style="color: #C8102E">—</span>line</span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 26px; align-items: center; font-size: 15px; font-weight: 500">
+<a href="#echelle" style="color: #111111; text-decoration: none">What it means</a>
+<a href="#fonctionnement" style="color: #111111; text-decoration: none">How it works</a>
+<a href="#principes" style="color: #111111; text-decoration: none">Our principles</a>
+<a href="research.html" style="color: #111111; text-decoration: none">Research</a>
+<a href="dashboard.html" style="color: #111111; text-decoration: none">Demo</a>
+<a class="rl-btn" href="connect.html" style="background: #C8102E; color: #FFFFFF; text-decoration: none; padding: 12px 18px; font-weight: 600; border-radius: 8px">Link my accounts</a>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; min-height: 44px"><a href="https://ligne-rouge.ca/" lang="fr" hreflang="fr" aria-label="Version française" style="color: #5E5E5E; text-decoration: none; padding: 10px 4px">FR</a><span aria-hidden="true" style="color: #BDBDBD">|</span><span aria-current="true" style="color: #111111">EN</span></span>
+</nav>
+</div>
+</header>
+
+<section aria-labelledby="hero-title" style="position: relative; background: #FFFFFF">
+<div class="rl-hero-text">
+<h1 id="hero-title" style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(36px, 4.2vw, 62px); line-height: 1.06; letter-spacing: -0.03em">Between what we think and what we post, there’s a line.</h1>
+</div>
+
+<svg viewBox="0 0 1440 800" role="img" aria-label="A person alone, head bowed over their phone. A red line painted diagonally separates them from an angry crowd, fists raised and phones held high." style="display: block; width: 100%; height: auto">
+<defs>
+<g id="p-fist">
+<circle cx="0" cy="-262" r="20"></circle>
+<path d="M -32 -236 Q 0 -252 32 -236 L 26 -118 L -26 -118 Z"></path>
+<line x1="-27" y1="-226" x2="-38" y2="-138" stroke="#111111" stroke-width="16" stroke-linecap="round"></line>
+<line x1="24" y1="-230" x2="36" y2="-326" stroke="#111111" stroke-width="16" stroke-linecap="round"></line>
+<circle cx="37" cy="-340" r="15"></circle>
+<line x1="-13" y1="-124" x2="-19" y2="-6" stroke="#111111" stroke-width="19" stroke-linecap="round"></line>
+<line x1="13" y1="-124" x2="19" y2="-6" stroke="#111111" stroke-width="19" stroke-linecap="round"></line>
+</g>
+<g id="p-both">
+<circle cx="0" cy="-262" r="20"></circle>
+<path d="M -32 -236 Q 0 -252 32 -236 L 26 -118 L -26 -118 Z"></path>
+<line x1="-24" y1="-230" x2="-40" y2="-322" stroke="#111111" stroke-width="16" stroke-linecap="round"></line>
+<circle cx="-42" cy="-336" r="15"></circle>
+<line x1="24" y1="-230" x2="40" y2="-322" stroke="#111111" stroke-width="16" stroke-linecap="round"></line>
+<circle cx="42" cy="-336" r="15"></circle>
+<line x1="-13" y1="-124" x2="-19" y2="-6" stroke="#111111" stroke-width="19" stroke-linecap="round"></line>
+<line x1="13" y1="-124" x2="19" y2="-6" stroke="#111111" stroke-width="19" stroke-linecap="round"></line>
+</g>
+<g id="p-phone">
+<circle cx="0" cy="-262" r="20"></circle>
+<path d="M -32 -236 Q 0 -252 32 -236 L 26 -118 L -26 -118 Z"></path>
+<line x1="27" y1="-226" x2="38" y2="-138" stroke="#111111" stroke-width="16" stroke-linecap="round"></line>
+<line x1="-24" y1="-230" x2="-52" y2="-310" stroke="#111111" stroke-width="16" stroke-linecap="round"></line>
+<rect x="-70" y="-356" width="26" height="44" rx="4" transform="rotate(-12 -57 -334)"></rect>
+<line x1="-13" y1="-124" x2="-19" y2="-6" stroke="#111111" stroke-width="19" stroke-linecap="round"></line>
+<line x1="13" y1="-124" x2="19" y2="-6" stroke="#111111" stroke-width="19" stroke-linecap="round"></line>
+</g>
+<g id="p-point">
+<circle cx="-4" cy="-262" r="20"></circle>
+<path d="M -32 -236 Q 0 -252 32 -236 L 26 -118 L -26 -118 Z"></path>
+<line x1="27" y1="-226" x2="38" y2="-138" stroke="#111111" stroke-width="16" stroke-linecap="round"></line>
+<line x1="-24" y1="-226" x2="-76" y2="-246" stroke="#111111" stroke-width="16" stroke-linecap="round"></line>
+<line x1="-80" y1="-248" x2="-98" y2="-254" stroke="#111111" stroke-width="7" stroke-linecap="round"></line>
+<line x1="-13" y1="-124" x2="-22" y2="-6" stroke="#111111" stroke-width="19" stroke-linecap="round"></line>
+<line x1="13" y1="-124" x2="22" y2="-6" stroke="#111111" stroke-width="19" stroke-linecap="round"></line>
+</g>
+</defs>
+
+<g fill="#111111">
+<use href="#p-fist" transform="translate(830 708) scale(0.74)"></use>
+<use href="#p-phone" transform="translate(905 704) scale(0.74)"></use>
+<use href="#p-fist" transform="translate(980 708) scale(-0.74 0.74)"></use>
+<use href="#p-both" transform="translate(1055 704) scale(0.74)"></use>
+<use href="#p-fist" transform="translate(1130 708) scale(0.74)"></use>
+<use href="#p-phone" transform="translate(1205 704) scale(0.74)"></use>
+<use href="#p-fist" transform="translate(1280 708) scale(-0.74 0.74)"></use>
+<use href="#p-both" transform="translate(1355 704) scale(0.74)"></use>
+<use href="#p-fist" transform="translate(1425 708) scale(0.74)"></use>
+
+<use href="#p-fist" transform="translate(775 748) scale(0.88)"></use>
+<use href="#p-phone" transform="translate(870 744) scale(0.88)"></use>
+<use href="#p-both" transform="translate(965 748) scale(0.88)"></use>
+<use href="#p-fist" transform="translate(1060 744) scale(-0.88 0.88)"></use>
+<use href="#p-phone" transform="translate(1160 748) scale(0.88)"></use>
+<use href="#p-fist" transform="translate(1255 744) scale(0.88)"></use>
+<use href="#p-both" transform="translate(1350 748) scale(0.88)"></use>
+
+<use href="#p-point" transform="translate(745 798)"></use>
+<use href="#p-fist" transform="translate(830 800)"></use>
+<use href="#p-phone" transform="translate(930 798)"></use>
+<use href="#p-fist" transform="translate(1030 800) scale(-1 1)"></use>
+<use href="#p-both" transform="translate(1130 798)"></use>
+<use href="#p-phone" transform="translate(1230 800)"></use>
+<use href="#p-fist" transform="translate(1330 798)"></use>
+<use href="#p-fist" transform="translate(1425 800) scale(-1 1)"></use>
+</g>
+
+<g fill="#111111">
+<circle cx="268" cy="538" r="21"></circle>
+<path d="M 226 560 Q 258 546 290 562 L 284 676 L 232 676 Z"></path>
+<line x1="231" y1="570" x2="222" y2="660" stroke="#111111" stroke-width="16" stroke-linecap="round"></line>
+<line x1="284" y1="572" x2="290" y2="628" stroke="#111111" stroke-width="15" stroke-linecap="round"></line>
+<line x1="290" y1="628" x2="268" y2="612" stroke="#111111" stroke-width="14" stroke-linecap="round"></line>
+<rect x="252" y="590" width="16" height="26" rx="3" transform="rotate(-24 260 603)"></rect>
+<line x1="246" y1="672" x2="244" y2="792" stroke="#111111" stroke-width="19" stroke-linecap="round"></line>
+<line x1="270" y1="672" x2="274" y2="792" stroke="#111111" stroke-width="19" stroke-linecap="round"></line>
+</g>
+<rect x="250" y="596" width="9" height="15" fill="#FFFFFF" opacity="0.85" transform="rotate(-24 254 603)"></rect>
+
+<line x1="520" y1="812" x2="830" y2="-12" stroke="#C8102E" stroke-width="12"></line>
+</svg>
+
+<div style="max-width: 1376px; margin: 0 auto; padding: 40px 32px 88px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; border-top: 1px solid #111111">
+<p style="margin: 0; flex: 999 1 520px; min-width: 0; font-size: 20px; line-height: 1.55; color: #2B2B2B; max-width: 720px">Red Line reads the comments you receive on social media and sorts them from one to five red lines. You only see what you choose to see. Serious threats are documented and available for download. Or you can answer them with an extra dose of love, thanks to the green hearts.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="rl-btn" href="connect.html" style="background: #C8102E; color: #FFFFFF; text-decoration: none; padding: 16px 24px; font-weight: 600; font-size: 17px; border-radius: 8px">Link my accounts</a>
+<a class="rl-ghost" href="dashboard.html" style="background: #FFFFFF; color: #111111; text-decoration: none; padding: 14px 22px; font-weight: 600; font-size: 17px; border: 1px solid #111111; border-radius: 8px">See the demo</a>
+</div>
+</div>
+</section>
+
+<section aria-label="Quote" style="max-width: 1376px; margin: 0 auto; padding: 72px 32px 64px; text-align: center">
+<p style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; letter-spacing: -0.01em; font-weight: 800; font-size: clamp(30px, 3.6vw, 50px); line-height: 1.1; color: #111111">Some lines are not meant to be crossed.</p>
+<p style="margin: 10px 0 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; letter-spacing: -0.01em; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.2; color: #C8102E">Not even behind a screen.</p>
+</section>
+
+<section style="max-width: 1376px; margin: 0 auto; padding: 40px 32px 96px; display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 1 1 380px; min-width: 0">
+<p style="margin: 0 0 16px; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #C8102E">A recent case</p>
+<h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 52px); line-height: 1.08; letter-spacing: -0.02em">Collette forecasts rain. She gets threats.</h2>
+</div>
+<div style="flex: 999 1 520px; min-width: 0; font-size: 19px; line-height: 1.65; color: #2B2B2B">
+<p style="margin: 0 0 20px">Collette is a TV weather presenter. Every time she forecasts a rainy weekend, strangers insult her, humiliate her and, sometimes, threaten to kill her. To know whether a threat is serious, she has to read everything herself.</p>
+<p style="margin: 0 0 20px">Collette is just one case among thousands: hosts, journalists, elected officials, athletes, creators. Most end up going quiet, turning off their comments or leaving public life.</p>
+<p style="margin: 0; color: #111111; font-weight: 600">Red Line exists so they no longer have to read the hate to protect themselves from it.</p>
+<p style="margin: 28px 0 0; padding-left: 18px; border-left: 2px solid #C8102E; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; letter-spacing: -0.01em; font-size: 22px; line-height: 1.35; color: #111111">Behind every screen, there’s someone.<br>And a line not to be crossed.</p>
+</div>
+</section>
+
+<section id="cas" style="max-width: 1376px; margin: 0 auto; padding: 0 32px 96px">
+<p style="margin: 0 0 16px; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #C8102E">Four faces, one line</p>
+<h2 style="margin: 0 0 40px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; max-width: 820px">Hate changes its face. The line stays the same.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<sc-for list="{{ cases }}" as="c" hint-placeholder-count="4">
+<div style="border: 1px solid #D6D6D6; padding: 24px; display: flex; flex-direction: column; gap: 10px; border-radius: 12px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #C8102E">{{ c.role }}</div>
+<h3 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.01em">{{ c.name }}</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #2B2B2B; flex: 1">{{ c.text }}</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; font-weight: 600; color: #111111">{{ c.answer }}</p>
+<a href="dashboard.html" style="color: #C8102E; font-weight: 700; font-size: 15px; padding: 10px 0 0">See the demo</a>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="echelle" style="max-width: 1376px; margin: 0 auto; padding: 32px 32px 96px">
+<p style="margin: 0 0 16px; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #C8102E">What the red line means</p>
+<h2 style="margin: 0 0 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 52px); line-height: 1.08; letter-spacing: -0.02em; max-width: 820px">A line not to be crossed.</h2>
+<p style="margin: 0 0 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.25; letter-spacing: -0.01em; color: #2B2B2B; max-width: 820px">One line for contempt. Five for a death threat. A heart for the rest.</p>
+<p style="margin: 0 0 48px; font-size: 19px; line-height: 1.55; color: #2B2B2B; max-width: 680px"><strong style="color: #111111">Every word carries weight. Some cross the line.</strong> Every comment is read, weighed against its context and sorted. Criticism, even harsh, gets no line: Red Line doesn’t protect you from opinions, only from abuse.</p>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #111111">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; padding: 28px 0; border-bottom: 1px solid #D9D9D9; background: #EEF7F1; border-radius: 12px">
+<span style="width: 84px; flex-shrink: 0; padding-left: 12px; display: flex"><svg aria-hidden="true" width="44" height="40" viewBox="0 0 24 22"><path d="M12 21 C 5 15.5 2 12.3 2 8.3 C 2 5.3 4.3 3 7.2 3 C 9.2 3 10.9 4.1 12 5.8 C 13.1 4.1 14.8 3 16.8 3 C 19.7 3 22 5.3 22 8.3 C 22 12.3 19 15.5 12 21 Z" fill="#1E7A46"></path></svg></span>
+<div style="flex: 1 1 260px; min-width: 0">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #1E7A46">Green heart</div>
+<div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 24px; margin-top: 4px">Kind message</div>
+</div>
+<div style="flex: 2 1 360px; min-width: 0; font-size: 16px; line-height: 1.55; color: #2B2B2B">Thanks, encouragement, support. Often more numerous than the hate, but drowned out by it.</div>
+<div style="flex: 1 1 220px; min-width: 0; font-size: 15px; line-height: 1.5; font-weight: 600; color: #111111; padding-right: 12px">Featured at the top of your feed.</div>
+</div>
+<sc-for list="{{ levels }}" as="l" hint-placeholder-count="5">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; padding: 28px 0; border-bottom: 1px solid #D9D9D9">
+<span aria-hidden="true" style="display: flex; gap: 7px; width: 84px; flex-shrink: 0; padding-left: 6px">
+<sc-for list="{{ l.bars }}" as="b" hint-placeholder-count="5"><span style="width: 8px; height: 46px; background: {{ b.color }}"></span></sc-for>
+</span>
+<div style="flex: 1 1 260px; min-width: 0">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #5E5E5E">{{ l.count }}</div>
+<div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 27px; margin-top: 4px">{{ l.name }}</div>
+</div>
+<div style="flex: 2 1 360px; min-width: 0; font-size: 16px; line-height: 1.55; color: #2B2B2B">{{ l.desc }}</div>
+<div style="flex: 1 1 220px; min-width: 0; font-size: 15px; line-height: 1.5; font-weight: 600; color: #111111">{{ l.action }}</div>
+</div>
+</sc-for>
+</div>
+<a href="evidence-file.html" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 28px; min-height: 48px; padding: 0 20px; border: 1.5px solid #C8102E; color: #C8102E; font-weight: 700; font-size: 16px; text-decoration: none; border-radius: 8px">See a sample evidence file →</a>
+</section>
+
+<section id="coeurs-verts" aria-labelledby="coeurs-titre" style="max-width: 1376px; margin: 0 auto; padding: 0 32px 96px">
+<div style="border: 1.5px solid #1E7A46; padding: 40px; display: flex; flex-direction: column; gap: 32px; border-radius: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 999 1 480px; min-width: 0">
+<p style="margin: 0 0 14px; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #1E7A46; display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="22" height="20" viewBox="0 0 24 22"><path d="M12 21 C 5 15.5 2 12.3 2 8.3 C 2 5.3 4.3 3 7.2 3 C 9.2 3 10.9 4.1 12 5.8 C 13.1 4.1 14.8 3 16.8 3 C 19.7 3 22 5.3 22 8.3 C 22 12.3 19 15.5 12 21 Z" fill="#1E7A46"></path></svg> Green hearts</p>
+<h2 id="coeurs-titre" style="margin: 0 0 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -0.02em">The good deserves to be seen too.</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #2B2B2B; max-width: 680px">Red Line doesn’t just hide the hate. Kind messages get a green heart and rise to the top of your feed, so the words that do you good are no longer buried.</p>
+</div>
+<div style="flex: 1 1 220px">
+<div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 56px; color: #1E7A46; line-height: 1">8 to 1</div>
+<div style="font-size: 14px; color: #2B2B2B; margin-top: 8px">For every hateful message Collette receives, nearly eight thank her. Demo figures.</div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<sc-for list="{{ hearts }}" as="h" hint-placeholder-count="4">
+<figure style="margin: 0; background: #EEF7F1; padding: 22px; display: flex; flex-direction: column; gap: 12px; border-radius: 12px">
+<svg aria-hidden="true" width="30" height="27" viewBox="0 0 24 22"><path d="M12 21 C 5 15.5 2 12.3 2 8.3 C 2 5.3 4.3 3 7.2 3 C 9.2 3 10.9 4.1 12 5.8 C 13.1 4.1 14.8 3 16.8 3 C 19.7 3 22 5.3 22 8.3 C 22 12.3 19 15.5 12 21 Z" fill="#1E7A46"></path></svg>
+<blockquote style="margin: 0; font-size: 17px; line-height: 1.5; color: #111111">“{{ h.text }}”</blockquote>
+<figcaption style="font-size: 14px; color: #2B2B2B; margin-top: auto">{{ h.author }} to <strong>{{ h.to }}</strong></figcaption>
+</figure>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="fonctionnement" style="max-width: 1376px; margin: 0 auto; padding: 32px 32px 96px">
+<p style="margin: 0 0 16px; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #C8102E">How it works</p>
+<h2 style="margin: 0 0 48px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 52px); line-height: 1.08; letter-spacing: -0.02em">Four steps. None of them is reading it yourself.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+<div style="border: 1px solid #D6D6D6; padding: 28px; display: flex; flex-direction: column; gap: 12px; border-radius: 12px">
+<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 40px; color: #C8102E; line-height: 1">{{ s.n }}</span>
+<h3 style="margin: 0; font-size: 21px; font-weight: 700">{{ s.title }}</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #2B2B2B">{{ s.text }}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="amour" aria-labelledby="amour-titre" style="background: #EEF7F1; border-top: 2px solid #1E7A46; border-bottom: 2px solid #1E7A46">
+<div style="max-width: 1376px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0">
+<p style="margin: 0 0 16px; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #1E7A46">Reply with love</p>
+<h2 id="amour-titre" style="margin: 0 0 20px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.08; letter-spacing: -0.02em">Defuse rather than block.</h2>
+<p style="margin: 0 0 20px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; letter-spacing: -0.01em; font-size: 21px; line-height: 1.35; color: #1E7A46">A line is also a place where we choose to stop.</p>
+<p style="margin: 0 0 20px; font-size: 19px; line-height: 1.6; color: #2B2B2B">For uncalled-for remarks and insults, Red Line suggests a positive reply that cools things down. You read it over, edit it if you like, and you’re the one who sends it.</p>
+<ul style="margin: 0 0 28px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5; color: #111111">
+<li style="display: flex; gap: 10px"><svg style="flex-shrink: 0; margin-top: 2px" aria-hidden="true" width="20" height="18" viewBox="0 0 24 22"><path d="M12 21 C 5 15.5 2 12.3 2 8.3 C 2 5.3 4.3 3 7.2 3 C 9.2 3 10.9 4.1 12 5.8 C 13.1 4.1 14.8 3 16.8 3 C 19.7 3 22 5.3 22 8.3 C 22 12.3 19 15.5 12 21 Z" fill="#1E7A46"></path></svg><span>Offered for levels 1 and 2 only.</span></li>
+<li style="display: flex; gap: 10px"><svg style="flex-shrink: 0; margin-top: 2px" aria-hidden="true" width="20" height="18" viewBox="0 0 24 22"><path d="M12 21 C 5 15.5 2 12.3 2 8.3 C 2 5.3 4.3 3 7.2 3 C 9.2 3 10.9 4.1 12 5.8 C 13.1 4.1 14.8 3 16.8 3 C 19.7 3 22 5.3 22 8.3 C 22 12.3 19 15.5 12 21 Z" fill="#1E7A46"></path></svg><span>Never for pile-on harassment or threats: we don’t feed it, we document it.</span></li>
+<li style="display: flex; gap: 10px"><svg style="flex-shrink: 0; margin-top: 2px" aria-hidden="true" width="20" height="18" viewBox="0 0 24 22"><path d="M12 21 C 5 15.5 2 12.3 2 8.3 C 2 5.3 4.3 3 7.2 3 C 9.2 3 10.9 4.1 12 5.8 C 13.1 4.1 14.8 3 16.8 3 C 19.7 3 22 5.3 22 8.3 C 22 12.3 19 15.5 12 21 Z" fill="#1E7A46"></path></svg><span>Nothing goes out without you. For a young person, parents approve.</span></li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 32px">
+<div><div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 44px; color: #1E7A46; line-height: 1">{{ calmed }}</div><div style="font-size: 14px; color: #2B2B2B; margin-top: 6px; max-width: 200px">harassers calmed in the demo</div></div>
+<div><div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 44px; color: #111111; line-height: 1">{{ answered }}</div><div style="font-size: 14px; color: #2B2B2B; margin-top: 6px; max-width: 200px">replies with love sent</div></div>
+</div>
+<p style="margin: 14px 0 0; font-size: 13px; color: #5E5E5E">Calmed: no new red-line message within 30 days of the reply. Demo figures.</p>
+</div>
+
+<div style="flex: 1 1 440px; min-width: 0; background: #FFFFFF; border: 1px solid #D6D6D6; padding: 24px; display: flex; flex-direction: column; gap: 14px; border-radius: 12px">
+<div style="display: flex; gap: 16px">
+<span aria-hidden="true" style="display: flex; gap: 3px; flex-shrink: 0; padding-top: 2px"><span style="width: 6px; height: 34px; background: #C8102E"></span><span style="width: 6px; height: 34px; background: #C8102E"></span><span style="width: 6px; height: 34px; background: #E4E4E4"></span><span style="width: 6px; height: 34px; background: #E4E4E4"></span><span style="width: 6px; height: 34px; background: #E4E4E4"></span></span>
+<div style="min-width: 0">
+<div style="font-size: 13px; color: #5E5E5E"><strong style="color: #B4531A">2 lines · Insult</strong> · Instagram · @denis_r · received by Collette</div>
+<p style="margin: 6px 0 0; font-size: 17px; line-height: 1.5">“You useless idiot, do they pay you to get it wrong or what?”</p>
+</div>
+</div>
+<sc-if value="{{ loveIdle }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ openLove }}" style="align-self: flex-start; min-height: 48px; padding: 0 18px; font-size: 16px; font-weight: 700; border: 1.5px solid #1E7A46; background: #FFFFFF; color: #1E7A46; display: flex; align-items: center; gap: 8px; border-radius: 8px"><svg aria-hidden="true" width="20" height="18" viewBox="0 0 24 22"><path d="M12 21 C 5 15.5 2 12.3 2 8.3 C 2 5.3 4.3 3 7.2 3 C 9.2 3 10.9 4.1 12 5.8 C 13.1 4.1 14.8 3 16.8 3 C 19.7 3 22 5.3 22 8.3 C 22 12.3 19 15.5 12 21 Z" fill="#1E7A46"></path></svg> Reply with love</button>
+</sc-if>
+<sc-if value="{{ loveOpen }}" hint-placeholder-val="{{ false }}">
+<div style="border: 1.5px solid #1E7A46; background: #EEF7F1; padding: 14px; display: flex; flex-direction: column; gap: 10px; border-radius: 12px">
+<div style="font-size: 13px; font-weight: 700; color: #1E7A46">Reply suggested by Red Line · you can edit it</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; background: #FFFFFF; border: 1px solid #1E7A46; padding: 10px 12px; border-radius: 8px">{{ suggestion }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{ sendLove }}" style="min-height: 44px; padding: 0 16px; font-size: 14px; font-weight: 700; border: 1.5px solid #1E7A46; background: #1E7A46; color: #FFFFFF; border-radius: 8px">Send the reply</button>
+<button type="button" onClick="{{ nextLove }}" style="min-height: 44px; padding: 0 14px; font-size: 14px; font-weight: 600; border: 1px solid #111111; background: #FFFFFF; color: #111111; border-radius: 8px">Another suggestion</button>
+<button type="button" onClick="{{ resetLove }}" style="min-height: 44px; padding: 0 14px; font-size: 14px; font-weight: 600; border: 1px solid #D9D9D9; background: #FFFFFF; color: #111111; border-radius: 8px">Cancel</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ loveSent }}" hint-placeholder-val="{{ false }}">
+<div style="border-left: 2px solid #1E7A46; padding: 4px 0 4px 12px; font-size: 15px; line-height: 1.5">
+<div style="font-weight: 700; color: #1E7A46">Reply sent with love</div>
+<div style="color: #2B2B2B">“{{ suggestion }}”</div>
+</div>
+<div style="display: flex; gap: 12px; align-items: center; background: #EEF7F1; padding: 12px 14px; border-radius: 12px">
+<svg aria-hidden="true" width="20" height="18" viewBox="0 0 24 22"><path d="M12 21 C 5 15.5 2 12.3 2 8.3 C 2 5.3 4.3 3 7.2 3 C 9.2 3 10.9 4.1 12 5.8 C 13.1 4.1 14.8 3 16.8 3 C 19.7 3 22 5.3 22 8.3 C 22 12.3 19 15.5 12 21 Z" fill="#1E7A46"></path></svg>
+<span style="font-size: 15px; line-height: 1.45; color: #111111"><strong>30 days later:</strong> @denis_r hasn’t written another red-line message. He’s now among the harassers calmed.</span>
+</div>
+<button type="button" onClick="{{ resetLove }}" style="align-self: flex-start; min-height: 44px; padding: 0 14px; font-size: 14px; font-weight: 600; border: 1px solid #111111; background: #FFFFFF; color: #111111; border-radius: 8px">Replay the demo</button>
+</sc-if>
+</div>
+</div>
+</section>
+
+<section id="principes" style="max-width: 1376px; margin: 0 auto; padding: 32px 32px 96px">
+<p style="margin: 0 0 16px; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #C8102E">Our principles</p>
+<h2 style="margin: 0 0 48px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 52px); line-height: 1.08; letter-spacing: -0.02em; max-width: 860px">A Quebec non-profit organization, serving the people who are targeted.</h2>
+<p style="margin: -28px 0 48px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; letter-spacing: -0.01em; font-size: 22px; line-height: 1.35; color: #C8102E">Respect begins where we stop.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px 48px">
+<sc-for list="{{ principles }}" as="pr" hint-placeholder-count="4">
+<div style="border-top: 1px solid #111111; padding-top: 20px">
+<h3 style="margin: 0 0 10px; font-size: 20px; font-weight: 700">{{ pr.title }}</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #2B2B2B">{{ pr.text }}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="background: #C8102E; color: #FFFFFF">
+<div style="max-width: 1376px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="flex: 999 1 520px; min-width: 0">
+<h2 style="margin: 0 0 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(32px, 4vw, 54px); line-height: 1.08; letter-spacing: -0.02em">Become one of the first voices of Red Line.</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #FFE6E9; max-width: 640px">We’re looking for public figures to test the platform, shape the scale and champion the project with social media companies and public authorities.</p>
+</div>
+<a href="#rejoindre" style="background: #FFFFFF; color: #C8102E; text-decoration: none; padding: 16px 26px; font-weight: 700; font-size: 17px; border-radius: 8px">Join the pilot project</a>
+</div>
+</section>
+
+<section id="rejoindre" aria-labelledby="rejoindre-titre" style="max-width: 1376px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 1 1 360px; min-width: 0">
+<p style="margin: 0 0 14px; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #C8102E">Pilot project</p>
+<h2 id="rejoindre-titre" style="margin: 0 0 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em">Join the pilot project</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #2B2B2B">Public figure, organization or researcher: tell us who you are and what you’re facing online. We’ll get back to you about next steps.</p>
+</div>
+<div style="flex: 999 1 520px; min-width: 0; border: 1px solid #D6D6D6; border-radius: 12px; padding: 28px">
+<sc-if value="{{ joinOpen }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="j-nom" style="font-size: 14px; font-weight: 700">Name</label><input id="j-nom" type="text" autocomplete="name" style="font: inherit; font-size: 16px; min-height: 48px; padding: 0 14px; border: 1px solid #111111; border-radius: 8px; background: #FFFFFF; color: #111111; width: 100%; box-sizing: border-box"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="j-courriel" style="font-size: 14px; font-weight: 700">Email</label><input id="j-courriel" type="email" autocomplete="email" style="font: inherit; font-size: 16px; min-height: 48px; padding: 0 14px; border: 1px solid #111111; border-radius: 8px; background: #FFFFFF; color: #111111; width: 100%; box-sizing: border-box"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="j-profil" style="font-size: 14px; font-weight: 700">You are</label><select id="j-profil" style="font: inherit; font-size: 16px; min-height: 48px; padding: 0 14px; border: 1px solid #111111; border-radius: 8px; background: #FFFFFF; color: #111111; width: 100%; box-sizing: border-box"><option>Public figure</option><option>Organization or business</option><option>Researcher</option><option>Parent or school</option><option>Other</option></select></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="j-reseaux" style="font-size: 14px; font-weight: 700">Your social accounts (optional)</label><input id="j-reseaux" type="text" style="font: inherit; font-size: 16px; min-height: 48px; padding: 0 14px; border: 1px solid #111111; border-radius: 8px; background: #FFFFFF; color: #111111; width: 100%; box-sizing: border-box"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; margin-top: 16px"><label for="j-message" style="font-size: 14px; font-weight: 700">Your message</label><textarea id="j-message" rows="4" style="font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #111111; border-radius: 8px; resize: vertical"></textarea></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 20px">
+<button type="button" class="rl-btn" onClick="{{ joinSend }}" style="min-height: 48px; padding: 0 22px; border: 0; background: #C8102E; color: #FFFFFF; font-weight: 700; font-size: 16px; border-radius: 8px">Prepare my email</button>
+<span style="font-size: 13px; color: #5E5E5E">Your email app will open with the message ready to send to <a href="mailto:info@ligne-rouge.ca">info@ligne-rouge.ca</a>.</span>
+</div>
+</sc-if>
+<sc-if value="{{ joinDone }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 26px">Thank you for your interest.</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #2B2B2B">Your email app opened with your message. All that’s left is to send it. If nothing opened, write to us directly at <a href="mailto:info@ligne-rouge.ca">info@ligne-rouge.ca</a>.</p>
+<button type="button" onClick="{{ joinReset }}" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border: 1px solid #111111; background: #FFFFFF; color: #111111; font-weight: 600; border-radius: 8px">Back to the form</button>
+</div>
+</sc-if>
+</div>
+</section>
+
+<footer style="max-width: 1376px; margin: 0 auto; padding: 40px 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 14px; color: #5E5E5E">
+<span>red-line.ca · Quebec non-profit organization [being incorporated]</span>
+<span><a href="research.html" style="color: #5E5E5E">Data for research</a> · Mockup — fictional content for presentation purposes</span>
+</footer>
+
+</div>
+</template>
+<script src="dc.js"></script>
+<script>
+class Component extends DCLogic {
+  bars(n) {
+    var out = [];
+    for (var i = 0; i < 5; i++) out.push({ color: i < n ? '#C8102E' : '#E4E4E4' });
+    return out;
+  }
+  constructor(props) {
+    super(props);
+    this.state = { love: 'idle', variant: 0, sentCount: 0, joined: false };
+  }
+  renderVals() {
+    var self = this;
+    var levels = [
+      { n: 1, count: '1 red line', name: 'Uncalled for', desc: 'Contempt, mockery, off-topic comments about looks or competence. Hurtful through sheer repetition.', action: 'Hidden from your feed. Counted in your statistics.' },
+      { n: 2, count: '2 red lines', name: 'Insult', desc: 'Direct insults, personal put-downs, degrading language aimed at the person rather than their ideas.', action: 'Hidden. Report to the platform suggested.' },
+      { n: 3, count: '3 red lines', name: 'Harassment and targeted hate', desc: 'Relentless attacks from the same account, sexist, racist or homophobic attacks, calls to pile on.', action: 'Reported to the platform. Repeat offenders tracked.' },
+      { n: 4, count: '4 red lines', name: 'Intimidation', desc: 'Veiled threats, references to your home or family, disclosure of personal information.', action: 'You are alerted. Reviewed by a person on our team.' },
+      { n: 5, count: '5 red lines', name: 'Death threat or threat of serious harm', desc: 'Explicit threat to kill, injure or sexually assault. No ambiguity tolerated.', action: 'Immediate alert. Evidence file ready for the police.' }
+    ].map(function (l) { return Object.assign({}, l, { bars: self.bars(l.n) }); });
+    var sugg = [
+      'I do get it wrong sometimes, it’s true: weather is still a matter of probabilities. I hope you have a great weekend anyway, rain or shine!',
+      'I promise I do my best every day. And if Saturday is rainy, I hope you’ve got a good movie and a hot chocolate.'
+    ];
+    var st = this.state;
+    var fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+    return {
+      joinOpen: !st.joined, joinDone: !!st.joined,
+      joinSend: function () {
+        var v = function (id) { var e = document.getElementById(id); return e ? e.value.trim() : ''; };
+        var body = 'Name: ' + v('j-nom') + '\nEmail: ' + v('j-courriel') + '\nProfile: ' + v('j-profil') + '\nSocial accounts: ' + v('j-reseaux') + '\n\n' + v('j-message');
+        var subject = 'Pilot project · ' + (v('j-nom') || 'new sign-up');
+        window.location.href = 'mailto:info@ligne-rouge.ca?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        self.setState({ joined: true });
+      },
+      joinReset: function () { self.setState({ joined: false }); },
+      loveIdle: st.love === 'idle', loveOpen: st.love === 'open', loveSent: st.love === 'sent',
+      suggestion: sugg[st.variant % sugg.length],
+      calmed: fmt(1284 + st.sentCount), answered: fmt(2017 + st.sentCount),
+      openLove: function () { self.setState({ love: 'open' }); },
+      nextLove: function () { self.setState({ variant: st.variant + 1 }); },
+      sendLove: function () { self.setState({ love: 'sent', sentCount: st.sentCount + 1 }); },
+      resetLove: function () { self.setState({ love: 'idle' }); },
+      levels: levels,
+      steps: [
+        { n: '01', title: 'Connect your accounts', text: 'Instagram, Facebook, X, TikTok, YouTube. Read-only access, revocable in one click.' },
+        { n: '02', title: 'The AI reads quietly', text: 'Every new comment and message is analyzed continuously, without posting or deleting anything on your behalf.' },
+        { n: '03', title: 'Everything is sorted', text: 'From zero to five red lines. You decide what you want to see, and when.' },
+        { n: '04', title: 'You take action', text: 'Reports to the platforms, a time-stamped evidence file for the police or a lawyer, support.' }
+      ],
+      principles: [
+        { title: 'You stay in control', text: 'Red Line never replies, blocks or deletes anything without your consent. You can disconnect everything at any time.' },
+        { title: 'Your data is never sold', text: 'No advertising, no revenue from data. Comments are encrypted and kept only as long as needed.' },
+        { title: 'Humans as backup', text: 'Levels 4 and 5 are reviewed by a trained person before any action is taken. The AI sorts, a human confirms.' },
+        { title: 'Criticism is still allowed', text: 'A disagreement, even a heated one, is not a red line. Our scale is public and reviewed with experts.' },
+        { title: 'The good gets seen too', text: 'Kind messages get a green heart and rise to the top of your feed. Support matters as much as protection.' }
+      ],
+      hearts: [
+        { text: 'Thank you Collette! Thanks to you, I brought my tomatoes in just before the storm.', author: '@jardin_de_suzanne', to: 'Collette' },
+        { text: 'Thank you for coming to the long-term care home last week. My father is still talking about it. Keep it up.', author: '@helene.gagnon', to: 'Pierre-Marc' },
+        { text: 'My 10-year-old daughter cooks with your spatula every Sunday. Thank you for giving her a taste for it!', author: '@famille.roy', to: 'Alberto' },
+        { text: 'You’re my best friend and I’m with you. Let’s have lunch together tomorrow, OK?', author: 'Léa', to: 'Émilie-Rose' }
+      ],
+      cases: [
+        { role: 'Weather presenter', name: 'Collette', text: 'Every rain forecast sets off insults, sexist remarks and sometimes death threats.', answer: 'Messages hidden, threats documented for the police.' },
+        { role: 'Member of the National Assembly', name: 'Pierre-Marc St-Paul', text: 'Not everyone agrees with the budget. Anger turns into a coordinated attack: 212 accounts, the same message, an office address.', answer: 'Legitimate criticism left visible, threats passed on to security.' },
+        { role: 'Chef, entrepreneur, TV host', name: 'Alberto', text: 'Alberto launches a new kitchen utensil: a wooden spatula. It’s a hit! Then the jealousy arrives: mockery, a string of fake reviews, threats against his restaurant.', answer: 'Fake accounts detected, honest reviews preserved.' },
+        { role: 'High school student', name: 'Émilie-Rose', text: 'Other students shut her out, humiliate her as a group and push her to disappear.', answer: 'Parents notified, school informed, a message of support for her.' }
+      ]
+    };
+  }
+}
+DC.mount(Component);
+</script>
+</body>
+</html>

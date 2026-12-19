@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Line — data for research</title>
+<meta name="description" content="Open data and the pulse of society: online hate measured by Red Line.">
+<link rel="alternate" hreflang="en" href="https://red-line.ca/research.html">
+<link rel="alternate" hreflang="fr" href="https://ligne-rouge.ca/recherche.html">
+<meta property="og:title" content="Red Line — data for research">
+<meta property="og:description" content="Open data and the pulse of society: online hate measured by Red Line.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_CA">
+<meta property="og:site_name" content="Red Line">
+<meta property="og:url" content="https://red-line.ca/research.html">
+<meta property="og:image" content="https://red-line.ca/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A lone person facing an angry crowd, separated by a red line. Between what we think and what we post, there’s a line.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#C8102E}a:hover{color:#8A0B20}
+button{font:inherit;cursor:pointer}
+.rl-btn:hover{background:#8A0B20 !important}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:14px}
+.t th,.t td{padding:10px 12px;border-bottom:1px solid #D9D9D9;text-align:left}
+.t thead th{border-bottom:1px solid #111111;font-weight:700}
+.rl-field{font:inherit;font-size:15px;padding:10px 12px;border:1px solid #111111;border-radius:8px;background:#FFFFFF;color:#111111;width:100%;box-sizing:border-box;min-height:44px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc">
+
+<div style="font-family: Inter, system-ui, sans-serif; color: #111111; background: #FFFFFF; min-height: 100vh">
+
+<header>
+<div style="max-width: 1376px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<a href="index.html" aria-label="red-line.ca, home" style="display: flex; align-items: center; text-decoration: none"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #111111">red<span style="color: #C8102E">—</span>line</span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 26px; align-items: center; font-size: 15px; font-weight: 500">
+<a href="index.html" style="color: #111111; text-decoration: none">Home</a>
+<a href="#pouls" style="color: #111111; text-decoration: none">The pulse</a>
+<a href="#jeux" style="color: #111111; text-decoration: none">Datasets</a>
+<a href="#ethique" style="color: #111111; text-decoration: none">Ethics</a>
+<a class="rl-btn" href="#demande" style="background: #C8102E; color: #FFFFFF; text-decoration: none; padding: 12px 18px; font-weight: 600; border-radius: 8px">Request access</a>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; min-height: 44px"><a href="https://ligne-rouge.ca/recherche.html" lang="fr" hreflang="fr" aria-label="Version française" style="color: #5E5E5E; text-decoration: none; padding: 10px 4px">FR</a><span aria-hidden="true" style="color: #BDBDBD">|</span><span aria-current="true" style="color: #111111">EN</span></span>
+</nav>
+</div>
+</header>
+
+<section style="max-width: 1376px; margin: 0 auto; padding: 56px 32px 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; border-bottom: 1px solid #111111">
+<div style="flex: 999 1 560px; min-width: 0">
+<p style="margin: 0 0 16px; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #C8102E">Research</p>
+<h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(40px, 4.6vw, 68px); line-height: 1.04; letter-spacing: -0.03em">Online hate can be measured. Our data is yours.</h1>
+<p style="margin: 24px 0 0; font-size: 20px; line-height: 1.55; color: #2B2B2B; max-width: 720px">Red Line makes its data available to researchers who study online harassment: sociology, law, public health, computer science. Always anonymized, and only with the consent of the people we protect.</p>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.5">
+<div style="display: flex; gap: 10px"><span style="font-weight: 800; color: #C8102E">1</span><span>Aggregate indicators: free download.</span></div>
+<div style="display: flex; gap: 10px"><span style="font-weight: 800; color: #C8102E">2</span><span>Anonymized corpus: on request.</span></div>
+<div style="display: flex; gap: 10px"><span style="font-weight: 800; color: #C8102E">3</span><span>Sensitive data: supervised access.</span></div>
+</div>
+</section>
+
+<section id="pouls" aria-labelledby="pouls-titre" style="max-width: 1376px; margin: 0 auto; padding: 72px 32px; border-bottom: 1px solid #111111">
+<div style="display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end; justify-content: space-between; margin-bottom: 32px">
+<div style="flex: 999 1 520px; min-width: 0">
+<p style="margin: 0 0 14px; font-size: 14px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #C8102E">The pulse of society</p>
+<h2 id="pouls-titre" style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(28px, 3.2vw, 42px); line-height: 1.1; letter-spacing: -0.02em">Is the online climate getting better?</h2>
+<p style="margin: 14px 0 0; font-size: 18px; line-height: 1.55; color: #2B2B2B; max-width: 680px">Month after month: the share of hateful messages, how serious they are, and how much support people receive. A public measure of the health of our conversations.</p>
+</div>
+<div style="flex: 1 1 280px; min-width: 0; border: 1.5px solid #1E7A46; background: #EEF7F1; padding: 20px 22px; border-radius: 12px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #1E7A46">12-month trend</div>
+<div style="display: flex; align-items: center; gap: 10px; margin-top: 8px"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1E7A46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14 M6 13l6 6 6-6"></path></svg><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 30px; color: #1E7A46">Getting better</span></div>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #111111">{{ pulse.headline }}</p>
+</div>
+</div>
+
+<div style="position: relative">
+<svg viewBox="0 0 860 410" role="img" aria-label="{{ pulse.aria }}" onMouseMove="{{ pulse.onMove }}" onMouseLeave="{{ pulse.onLeave }}" style="display: block; width: 100%; height: auto">
+<text x="56" y="22" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#111111">Share of messages with a red line (%)</text>
+<line x1="56" y1="130" x2="836" y2="130" stroke="#111111" stroke-width="1"></line>
+<line x1="56" y1="80" x2="836" y2="80" stroke="#E4E4E4" stroke-width="1"></line>
+<line x1="56" y1="30" x2="836" y2="30" stroke="#E4E4E4" stroke-width="1"></line>
+<text x="48" y="134" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">0</text>
+<text x="48" y="84" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">5</text>
+<text x="48" y="34" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">10</text>
+<path d="{{ pulse.aArea }}" fill="#C8102E" fill-opacity="0.10"></path>
+<path d="{{ pulse.aLine }}" fill="none" stroke="#C8102E" stroke-width="2" stroke-linejoin="round"></path>
+<path d="{{ pulse.eventMark }}" fill="none" stroke="#111111" stroke-width="1" stroke-dasharray="3 4"></path>
+<text x="{{ pulse.eventX }}" y="42" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#111111">Election campaign</text>
+<text x="56" y="162" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#111111">Share of threats (levels 4 and 5) among hateful messages (%)</text>
+<line x1="56" y1="250" x2="836" y2="250" stroke="#111111" stroke-width="1"></line>
+<line x1="56" y1="170" x2="836" y2="170" stroke="#E4E4E4" stroke-width="1"></line>
+<text x="48" y="254" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">0</text>
+<text x="48" y="174" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">5</text>
+<path d="{{ pulse.bLine }}" fill="none" stroke="#8E0E19" stroke-width="2" stroke-linejoin="round"></path>
+<text x="56" y="282" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#111111">Green hearts for each hateful message</text>
+<line x1="56" y1="370" x2="836" y2="370" stroke="#111111" stroke-width="1"></line>
+<line x1="56" y1="290" x2="836" y2="290" stroke="#E4E4E4" stroke-width="1"></line>
+<text x="48" y="374" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">0</text>
+<text x="48" y="294" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">10</text>
+<path d="{{ pulse.cArea }}" fill="#1E7A46" fill-opacity="0.12"></path>
+<path d="{{ pulse.cLine }}" fill="none" stroke="#1E7A46" stroke-width="2" stroke-linejoin="round"></path>
+<text x="56" y="394" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">Jan. 2026</text>
+<text x="446" y="394" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">July</text>
+<text x="836" y="394" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">Dec. 2026</text>
+<line x1="{{ pulse.hoverX }}" y1="28" x2="{{ pulse.hoverX }}" y2="370" stroke="#111111" stroke-width="1" opacity="{{ pulse.hoverOpacity }}"></line>
+<path d="{{ pulse.hoverDots }}" fill="#111111" stroke="#FFFFFF" stroke-width="2" opacity="{{ pulse.hoverOpacity }}"></path>
+<rect x="56" y="24" width="780" height="350" fill="transparent"></rect>
+</svg>
+<sc-if value="{{ pulse.hasTip }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: absolute; top: 8%; left: {{ pulse.tipLeft }}; transform: translateX({{ pulse.tipShift }}); background: #FFFFFF; border: 1px solid #D6D6D6; padding: 10px 12px; font-size: 13px; line-height: 1.5; min-width: 220px; pointer-events: none; border-radius: 12px">
+<div style="font-weight: 700">{{ pulse.tipMonth }}</div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span>Hateful messages</span><strong>{{ pulse.tipA }}</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span>Threats among them</span><strong>{{ pulse.tipB }}</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span>Green hearts per hateful message</span><strong>{{ pulse.tipC }}</strong></div>
+</div>
+</sc-if>
+</div>
+
+<h3 style="margin: 40px 0 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px">By type of hate, over 12 months</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px">
+<sc-for list="{{ pulse.natures }}" as="pn" hint-placeholder-count="7">
+<div style="border: 1px solid #D6D6D6; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; border-radius: 12px">
+<div style="font-weight: 700; font-size: 15px">{{ pn.label }}</div>
+<svg aria-hidden="true" viewBox="0 0 160 40" style="display: block; width: 100%; height: auto"><path d="{{ pn.spark }}" fill="none" stroke="{{ pn.color }}" stroke-width="2" stroke-linejoin="round"></path></svg>
+<div style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: {{ pn.color }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{ pn.arrow }}"></path></svg>{{ pn.change }}</div>
+</div>
+</sc-for>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; color: #5E5E5E">Fictional data for the demo. On the real platform, these series would be calculated from the accounts that agreed to contribute to research.</p>
+</section>
+
+<section id="jeux" style="max-width: 1376px; margin: 0 auto; padding: 72px 32px">
+<h2 style="margin: 0 0 32px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(28px, 3.2vw, 42px); letter-spacing: -0.02em">Three access levels</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+
+<div style="border: 1px solid #D6D6D6; padding: 28px; display: flex; flex-direction: column; gap: 14px; border-radius: 12px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #1E7A46">Open access</div>
+<h3 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 24px">Aggregate indicators</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #2B2B2B; flex: 1">Number of messages by month, platform, red line level and type of hate. No text, no accounts, and no cell with fewer than 10 messages.</p>
+<div style="font-size: 14px; color: #5E5E5E">CSV or JSON · updated monthly · CC BY 4.0 licence</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" class="rl-btn" onClick="{{ downloadCsv }}" style="min-height: 48px; padding: 0 18px; border: 1.5px solid #C8102E; background: #C8102E; color: #FFFFFF; font-weight: 700; font-size: 15px; border-radius: 8px">Download (CSV)</button>
+<button type="button" onClick="{{ downloadJson }}" style="min-height: 48px; padding: 0 18px; border: 1px solid #111111; background: #FFFFFF; color: #111111; font-weight: 700; font-size: 15px; border-radius: 8px">JSON</button>
+</div>
+</div>
+
+<div style="border: 1px solid #D6D6D6; padding: 28px; display: flex; flex-direction: column; gap: 14px; border-radius: 12px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #B4531A">On request</div>
+<h3 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 24px">Anonymized message corpus</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #2B2B2B; flex: 1">Texts of sorted messages, redacted: names, places and accounts replaced by codes. To train and evaluate detection models, or to study the language of hate.</p>
+<div style="font-size: 14px; color: #5E5E5E">Research agreement · ethics approval required</div>
+<button type="button" onClick="{{ askCorpus }}" style="align-self: flex-start; min-height: 48px; padding: 0 18px; border: 1px solid #111111; background: #FFFFFF; color: #111111; font-weight: 700; font-size: 15px; border-radius: 8px">Request access</button>
+</div>
+
+<div style="border: 1.5px solid #C8102E; padding: 28px; display: flex; flex-direction: column; gap: 14px; border-radius: 12px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #C8102E">Supervised access</div>
+<h3 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 24px">Sensitive data</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #2B2B2B; flex: 1">Level 4 and 5 threats, and messages received by minors. Viewing only in a secure environment, with no copying possible, after review by our committee.</p>
+<div style="font-size: 14px; color: #5E5E5E">Ethics committee · secure environment</div>
+<button type="button" onClick="{{ askSensitive }}" style="align-self: flex-start; min-height: 48px; padding: 0 18px; border: 1.5px solid #C8102E; background: #FFFFFF; color: #C8102E; font-weight: 700; font-size: 15px; border-radius: 8px">Submit a project</button>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1376px; margin: 0 auto; padding: 0 32px 72px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between; margin-bottom: 16px">
+<h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 24px">Preview of the aggregate indicators</h2>
+<span style="font-size: 14px; color: #5E5E5E">Fictional sample · 5 rows of 1,050</span>
+</div>
+<div style="overflow-x: auto">
+<table class="t">
+<thead><tr><th scope="col" style="width: 13%">Month</th><th scope="col" style="width: 15%">Platform</th><th scope="col" style="width: 13%">Level</th><th scope="col" style="width: 25%">Nature</th><th scope="col" style="width: 17%; text-align: right">Messages</th><th scope="col" style="width: 17%; text-align: right">People targeted</th></tr></thead>
+<tbody>
+<tr><td>2026-12</td><td>Facebook</td><td>3 lines</td><td>Political hate</td><td style="text-align: right">4,812</td><td style="text-align: right">37</td></tr>
+<tr><td>2026-12</td><td>Instagram</td><td>2 lines</td><td>Misogyny</td><td style="text-align: right">3,905</td><td style="text-align: right">52</td></tr>
+<tr><td>2026-12</td><td>X</td><td>5 lines</td><td>Homophobia</td><td style="text-align: right">41</td><td style="text-align: right">12</td></tr>
+<tr><td>2026-12</td><td>TikTok</td><td>1 line</td><td>Physical appearance</td><td style="text-align: right">6,230</td><td style="text-align: right">88</td></tr>
+<tr><td>2026-12</td><td>YouTube</td><td>Green heart</td><td>Kind message</td><td style="text-align: right">21,774</td><td style="text-align: right">140</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 12px 0 0; font-size: 14px; color: #5E5E5E">Columns: month, platform, level (0 to 5, or green heart), nature, number of messages, number of people targeted. Cells with fewer than 10 messages are grouped together to prevent any re-identification.</p>
+</section>
+
+<section id="ethique" style="background: #F2F2F2">
+<div style="max-width: 1376px; margin: 0 auto; padding: 72px 32px">
+<h2 style="margin: 0 0 32px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(28px, 3.2vw, 42px); letter-spacing: -0.02em">Our rules for research</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px 40px">
+<div style="border-top: 1px solid #111111; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 700">Consent first</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #2B2B2B">Only people who agree have the messages they receive added to the research data. They can withdraw at any time.</p></div>
+<div style="border-top: 1px solid #111111; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 700">No one is named</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #2B2B2B">Neither the people targeted nor the authors. Accounts are replaced by codes that change from one dataset to the next.</p></div>
+<div style="border-top: 1px solid #111111; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 700">Minors protected</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #2B2B2B">Their messages never appear in downloadable datasets, only under supervised access, with parental consent.</p></div>
+<div style="border-top: 1px solid #111111; padding-top: 16px"><h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 700">For the common good</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #2B2B2B">No commercial or advertising use. Published results cite Red Line and are shared with us.</p></div>
+</div>
+</div>
+</section>
+
+<section id="demande" style="max-width: 1376px; margin: 0 auto; padding: 72px 32px 96px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 1 1 340px; min-width: 0">
+<h2 style="margin: 0 0 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(28px, 3.2vw, 42px); letter-spacing: -0.02em">Request access</h2>
+<p style="margin: 0 0 16px; font-size: 17px; line-height: 1.6; color: #2B2B2B">For the anonymized corpus and sensitive data. Our committee responds within 30 days.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5E5E5E">To cite the indicators: Red Line (2026). Online hate indicators in Quebec, monthly release. red-line.ca/research</p>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; border: 1px solid #D6D6D6; padding: 28px; border-radius: 12px">
+<sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="r-nom" style="font-size: 14px; font-weight: 700">Name</label><input id="r-nom" class="rl-field" type="text" autocomplete="name"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="r-courriel" style="font-size: 14px; font-weight: 700">Institutional email</label><input id="r-courriel" class="rl-field" type="email" autocomplete="email"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="r-etab" style="font-size: 14px; font-weight: 700">Institution</label><input id="r-etab" class="rl-field" type="text" autocomplete="organization"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="r-jeu" style="font-size: 14px; font-weight: 700">Dataset</label>
+<select id="r-jeu" class="rl-field" value="{{ dataset }}" onChange="{{ pickDataset }}"><option value="corpus">Anonymized message corpus</option><option value="sensible">Sensitive data (supervised access)</option></select></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; margin-top: 16px"><label for="r-projet" style="font-size: 14px; font-weight: 700">Your research project</label><textarea id="r-projet" class="rl-field" rows="4"></textarea></div>
+<label style="display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; font-size: 15px; line-height: 1.5"><input type="checkbox" style="width: 20px; height: 20px; margin: 2px 0 0; accent-color: #C8102E">My project has received, or will receive before access, approval from a research ethics board.</label>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 20px">
+<button type="button" class="rl-btn" onClick="{{ send }}" style="min-height: 48px; padding: 0 22px; border: 1.5px solid #C8102E; background: #C8102E; color: #FFFFFF; font-weight: 700; font-size: 16px; border-radius: 8px">Send the request</button>
+<span style="font-size: 13px; color: #5E5E5E">Mockup: no information is sent.</span>
+</div>
+</sc-if>
+<sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 24px">Thank you, your request has been noted.</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #2B2B2B">On the real platform, our committee would write to you about next steps. This is a mockup: nothing was sent.</p>
+<button type="button" onClick="{{ reset }}" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border: 1px solid #111111; background: #FFFFFF; color: #111111; font-weight: 600; border-radius: 8px">New request</button>
+</div>
+</sc-if>
+</div>
+</section>
+
+<footer style="max-width: 1376px; margin: 0 auto; padding: 40px 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 14px; color: #5E5E5E; border-top: 1px solid #D9D9D9">
+<span>red-line.ca · Quebec non-profit organization [being incorporated]</span>
+<span>Mockup — fictional data for presentation purposes</span>
+</footer>
+</div>
+</template>
+<script src="dc.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sent: false, dataset: 'corpus', hover: null };
+  }
+  rows() {
+    var months = ['2026-07', '2026-08', '2026-09', '2026-10', '2026-11', '2026-12'];
+    var plats = ['Facebook', 'Instagram', 'X', 'TikTok', 'YouTube'];
+    var natures = ['Misogyny', 'Homophobia', 'Racism and xenophobia', 'Political hate', 'Physical appearance', 'Professional contempt', 'Exclusion'];
+    var out = [], seed = 7;
+    var rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    months.forEach(function (mo) {
+      plats.forEach(function (pl) {
+        for (var lv = 1; lv <= 5; lv++) {
+          natures.forEach(function (na) {
+            var base = [0, 900, 500, 260, 40, 8][lv] * (0.4 + rnd());
+            var n = Math.round(base);
+            out.push({ month: mo, platform: pl, level: lv, nature: n < 10 ? 'Other (fewer than 10)' : na, messages: n < 10 ? 10 : n, people_targeted: Math.max(3, Math.round(n / (20 + rnd() * 60))) });
+          });
+        }
+      });
+    });
+    return out;
+  }
+  save(name, text, type) {
+    var blob = new Blob([text], { type: type });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+  pulse() {
+    var self = this;
+    var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var A = [6.8, 7.1, 7.4, 7.9, 7.2, 6.9, 6.6, 6.4, 6.7, 6.1, 5.8, 5.5];
+    var B = [3.1, 3.0, 3.4, 3.9, 3.6, 3.3, 3.2, 2.9, 3.0, 2.8, 2.6, 2.5];
+    var C = [5.2, 5.4, 5.1, 4.8, 5.3, 5.9, 6.2, 6.4, 6.1, 6.8, 7.3, 7.6];
+    var L = 56, PW = 780, N = 12;
+    var X = function (i) { return L + i * PW / (N - 1); };
+    var line = function (arr, Y) { return arr.map(function (v, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); }).join(' '); };
+    var YA = function (v) { return 130 - v / 10 * 100; }, YB = function (v) { return 250 - v / 5 * 80; }, YC = function (v) { return 370 - v / 10 * 80; };
+    var dot = function (x, y) { return 'M' + (x - 4).toFixed(1) + ' ' + y.toFixed(1) + ' a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 '; };
+    var fr = function (v) { return String(v); };
+    var natDefs = [['Misogyny', -12], ['Homophobia', 8], ['Racism and xenophobia', -5], ['Political hate', 22], ['Physical appearance', -15], ['Professional contempt', -3], ['Exclusion', -9]];
+    var natures = natDefs.map(function (d, k) {
+      var pts = [];
+      for (var i = 0; i < N; i++) { var base = 100 * (1 + d[1] / 100 * i / (N - 1)); var wob = Math.sin(i * 1.7 + k) * 4; pts.push(base + wob); }
+      var mn = Math.min.apply(null, pts), mx = Math.max.apply(null, pts);
+      var spark = pts.map(function (v, i) { return (i ? 'L' : 'M') + (i * 160 / (N - 1)).toFixed(1) + ' ' + (36 - (v - mn) / ((mx - mn) || 1) * 32).toFixed(1); }).join(' ');
+      var worse = d[1] > 0;
+      return { label: d[0], spark: spark, color: worse ? '#C8102E' : '#1E7A46', arrow: worse ? 'M12 19V5 M6 11l6-6 6 6' : 'M12 5v14 M6 13l6 6 6-6', change: (worse ? 'Up ' : 'Down ') + Math.abs(d[1]) + '%' };
+    });
+    var hv = this.state.hover, has = hv !== null && hv !== undefined;
+    var ex = X(3);
+    return {
+      headline: 'Hateful messages: ' + fr(A[11]) + '% in December, compared with ' + fr(A[0]) + '% in January. Fictional data.',
+      aria: 'Three monthly curves from January to December 2026: share of hateful messages from 6.8% to 5.5%, peaking at 7.9% in April during the election campaign; share of threats from 3.1% to 2.5%; green hearts per hateful message from 5.2 to 7.6.',
+      aLine: line(A, YA), aArea: line(A, YA) + ' L' + X(N - 1) + ' 130 L' + L + ' 130 Z',
+      bLine: line(B, YB),
+      cLine: line(C, YC), cArea: line(C, YC) + ' L' + X(N - 1) + ' 370 L' + L + ' 370 Z',
+      eventMark: 'M' + ex.toFixed(1) + ' 48 V 130', eventX: ex.toFixed(1),
+      natures: natures,
+      hoverX: has ? X(hv) : 0, hoverOpacity: has ? 1 : 0,
+      hoverDots: has ? dot(X(hv), YA(A[hv])) + dot(X(hv), YB(B[hv])) + dot(X(hv), YC(C[hv])) : 'M0 0',
+      hasTip: has, tipLeft: has ? (X(hv) / 860 * 100).toFixed(2) + '%' : '0%', tipShift: has && hv > 6 ? 'calc(-100% - 12px)' : '12px',
+      tipMonth: has ? months[hv] + ' 2026' + (hv === 3 ? ' · election campaign' : '') : '',
+      tipA: has ? fr(A[hv]) + '%' : '', tipB: has ? fr(B[hv]) + '%' : '', tipC: has ? fr(C[hv]) : '',
+      onMove: function (e) {
+        var r = e.currentTarget.getBoundingClientRect();
+        var vx = (e.clientX - r.left) / r.width * 860;
+        var i = Math.max(0, Math.min(N - 1, Math.round((vx - L) / PW * (N - 1))));
+        if (i !== self.state.hover) self.setState({ hover: i });
+      },
+      onLeave: function () { self.setState({ hover: null }); }
+    };
+  }
+  renderVals() {
+    var self = this;
+    var goForm = function (ds) { self.setState({ dataset: ds, sent: false }); setTimeout(function () { var f = document.getElementById('demande'); if (f) f.scrollIntoView({ behavior: 'smooth' }); }, 60); };
+    return {
+      pulse: this.pulse(),
+      sent: this.state.sent, notSent: !this.state.sent, dataset: this.state.dataset,
+      pickDataset: function (e) { self.state.dataset = e.target.value; },
+      send: function () { self.setState({ sent: true }); },
+      reset: function () { self.setState({ sent: false }); },
+      askCorpus: function () { goForm('corpus'); },
+      askSensitive: function () { goForm('sensible'); },
+      downloadCsv: function () {
+        var rows = self.rows();
+        var head = 'month,platform,level,nature,messages,people_targeted';
+        var lines = rows.map(function (r) { return [r.month, r.platform, r.level, '"' + r.nature + '"', r.messages, r.people_targeted].join(','); });
+        self.save('red-line-indicators-FICTIONAL-SAMPLE.csv', '\ufeff' + head + '\n' + lines.join('\n') + '\n', 'text/csv;charset=utf-8');
+      },
+      downloadJson: function () {
+        self.save('red-line-indicators-FICTIONAL-SAMPLE.json', JSON.stringify({ warning: 'Fictional data generated for the Red Line mockup.', licence: 'CC BY 4.0', data: self.rows() }, null, 2), 'application/json');
+      }
+    };
+  }
+}
+DC.mount(Component);
+</script>
+</body>
+</html>

@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Line — dashboard</title>
+<meta name="description" content="Red Line dashboard demo.">
+<link rel="alternate" hreflang="en" href="https://red-line.ca/dashboard.html">
+<link rel="alternate" hreflang="fr" href="https://ligne-rouge.ca/tableau.html">
+<meta property="og:title" content="Red Line — dashboard">
+<meta property="og:description" content="Red Line dashboard demo.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_CA">
+<meta property="og:site_name" content="Red Line">
+<meta property="og:url" content="https://red-line.ca/dashboard.html">
+<meta property="og:image" content="https://red-line.ca/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A lone person facing an angry crowd, separated by a red line. Between what we think and what we post, there’s a line.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#C8102E}a:hover{color:#8A0B20}
+button{font:inherit;cursor:pointer}
+.rl-btn:hover{background:#8A0B20 !important}
+@media (max-width: 700px){.rl-sidelinks{display:none !important}.rl-sideinfo{margin-top:0 !important}.rl-sidenav{gap:12px !important;padding:16px 20px !important;border-right:0 !important;border-bottom:1px solid #111111}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc">
+
+<div style="font-family: Inter, system-ui, sans-serif; color: #111111; background: #FFFFFF; min-height: 100vh; display: flex; flex-wrap: wrap">
+<div role="note" style="flex: 1 1 100%; background: #111111; color: #FFFFFF; font-size: 13px; padding: 8px 20px; text-align: center">Demo mockup · fictional people and messages · nothing you do here is saved or sent</div>
+
+<nav aria-label="Menu" class="rl-sidenav" style="flex: 1 1 220px; max-width: 100%; background: #FFFFFF; border-right: 1px solid #111111; padding: 24px 20px; display: flex; flex-direction: column; gap: 28px; box-sizing: border-box">
+<a href="index.html" aria-label="red-line.ca, home" style="display: flex; align-items: center; text-decoration: none"><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: #111111">red<span style="color: #C8102E">—</span>line</span></a>
+<div class="rl-sidelinks" style="display: flex; flex-direction: column; gap: 4px; font-size: 15px">
+<a href="dashboard.html" style="color: #FFFFFF; background: #111111; text-decoration: none; padding: 12px; font-weight: 600; border-radius: 8px">Dashboard</a>
+<a href="#messages" style="color: #111111; text-decoration: none; padding: 12px">Sorted messages</a>
+<a href="#coeurs" style="color: #111111; text-decoration: none; padding: 12px">Green hearts</a>
+<a href="#recidivistes" style="color: #111111; text-decoration: none; padding: 12px">Repeat offenders</a>
+<a href="#dossier" style="color: #111111; text-decoration: none; padding: 12px">Evidence file</a>
+<a href="connect.html" style="color: #111111; text-decoration: none; padding: 12px">Accounts and settings</a>
+</div>
+<div class="rl-sideinfo" style="margin-top: auto; font-size: 14px; color: #5E5E5E; line-height: 1.5">
+<div style="font-weight: 700; color: #111111">{{ p.name }}</div>
+<div>{{ p.role }}</div>
+<div>{{ p.platforms }}</div>
+<div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #D9D9D9">
+<div style="font-weight: 700; color: #111111; margin-bottom: 4px">Shared access</div>
+<sc-for list="{{ p.team }}" as="tm" hint-placeholder-count="2"><div>{{ tm.name }} · {{ tm.role }}</div></sc-for>
+<a href="connect.html#equipe" style="font-size: 13px">Manage your team</a>
+</div>
+</div>
+</nav>
+
+<main style="flex: 999 1 640px; min-width: 0; padding: 28px 32px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 26px">
+
+<div style="display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding-bottom: 20px; border-bottom: 1px solid #D9D9D9">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #5E5E5E">Demo · profile</span>
+<div role="group" aria-label="Choose a demo profile" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ personas }}" as="ps" hint-placeholder-count="4">
+<button type="button" onClick="{{ ps.pick }}" aria-pressed="{{ ps.pressed }}" style="min-height: 52px; padding: 6px 16px; border: 1px solid #111111; background: {{ ps.bg }}; color: {{ ps.color }}; text-align: left; display: flex; flex-direction: column; justify-content: center; border-radius: 8px">
+<span style="font-weight: 700; font-size: 14px">{{ ps.short }}</span>
+<span style="font-size: 12px">{{ ps.tag }}</span>
+</button>
+</sc-for>
+</div>
+<button type="button" onClick="{{ togglePause }}" aria-pressed="{{ pausePressed }}" style="margin-left: auto; min-height: 48px; padding: 0 18px; display: flex; align-items: center; gap: 8px; border: 1px solid #111111; background: {{ pauseBg }}; color: {{ pauseColor }}; font-weight: 700; font-size: 15px; border-radius: 8px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5v14 M15 5v14"></path></svg>{{ pauseLabel }}</button>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; min-height: 44px"><a href="https://ligne-rouge.ca/tableau.html" lang="fr" hreflang="fr" aria-label="Version française" style="color: #5E5E5E; text-decoration: none; padding: 10px 4px">FR</a><span aria-hidden="true" style="color: #BDBDBD">|</span><span aria-current="true" style="color: #111111">EN</span></span>
+<a href="index.html" style="min-height: 48px; padding: 0 18px; display: flex; align-items: center; gap: 8px; border: 1.5px solid #C8102E; background: #FFFFFF; color: #C8102E; font-weight: 700; font-size: 15px; text-decoration: none; border-radius: 8px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>Exit demo</a>
+</div>
+
+<sc-if value="{{ paused }}" hint-placeholder-val="{{ false }}">
+<section aria-labelledby="pause-titre" style="border: 1px solid #D6D6D6; border-radius: 12px; padding: 48px 40px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; background: #F7F7F5">
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M10 9v6 M14 9v6"></path></svg>
+<h1 id="pause-titre" style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.02em">{{ p.pauseTitle }}</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #2B2B2B; max-width: 640px">{{ p.pauseText }}</p>
+<ul style="margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.7; color: #111111">
+<li>{{ p.pauseLine1 }}</li>
+<li>{{ p.pauseLine2 }}</li>
+<li>Pause mode on until December 22, 9 a.m.</li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px">
+<button type="button" onClick="{{ togglePause }}" style="min-height: 48px; padding: 0 20px; border: 1px solid #111111; background: #111111; color: #FFFFFF; font-weight: 700; font-size: 15px; border-radius: 8px">Exit pause mode</button>
+<a href="#messages" onClick="{{ pauseHearts }}" style="min-height: 48px; padding: 0 20px; display: flex; align-items: center; border: 1.5px solid #1E7A46; color: #1E7A46; font-weight: 700; font-size: 15px; text-decoration: none; border-radius: 8px">See only the green hearts</a>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{ notPaused }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 26px">
+<div role="alert" style="background: #C8102E; color: #FFFFFF; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; border-radius: 12px">
+<div style="display: flex; gap: 16px; align-items: center; min-width: 0; flex: 1 1 360px">
+<span aria-hidden="true" style="display: flex; gap: 3px; flex-shrink: 0"><span style="width: 5px; height: 28px; background: #FFFFFF"></span><span style="width: 5px; height: 28px; background: #FFFFFF"></span><span style="width: 5px; height: 28px; background: #FFFFFF"></span><span style="width: 5px; height: 28px; background: #FFFFFF"></span><span style="width: 5px; height: 28px; background: #FFFFFF"></span></span>
+<div>
+<div style="font-weight: 700; font-size: 17px">{{ p.alertTitle }}</div>
+<div style="font-size: 15px; color: #FFE6E9; margin-top: 2px">{{ p.alertText }}</div>
+</div>
+</div>
+<a href="#dossier" style="background: #FFFFFF; color: #C8102E; text-decoration: none; padding: 12px 18px; font-weight: 700">{{ p.alertCta }}</a>
+</div>
+
+<div style="border: 1.5px solid #B4531A; background: #FFF7F0; border-radius: 12px; padding: 18px 22px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center">
+<div style="flex: 999 1 360px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #B4531A"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 14c2.5 0 2.5-4 5-4s2.5 4 5 4 2.5-8 5-8 2.5 8 5 8"></path></svg>Wave in progress · detected at {{ p.waveTime }}</div>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: #111111">{{ p.waveText }}</p>
+<a href="#tendance" style="display: inline-block; margin-top: 6px; font-size: 14px; color: #B4531A; font-weight: 600">See it in the trend</a>
+</div>
+<div style="flex: 1 1 200px; min-width: 0">
+<svg viewBox="0 0 200 56" role="img" aria-label="{{ p.waveAria }}" style="display: block; width: 100%; height: auto"><line x1="0" y1="52" x2="200" y2="52" stroke="#D9D9D9" stroke-width="1"></line><path d="{{ p.wavePath }}" fill="none" stroke="#B4531A" stroke-width="2" stroke-linejoin="round"></path></svg>
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #5E5E5E"><span>12 hours ago</span><span>now</span></div>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between">
+<h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.02em">{{ p.greeting }}</h1>
+<span style="font-size: 14px; color: #5E5E5E">Last 7 days · continuous analysis</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
+<sc-for list="{{ p.kpis }}" as="k" hint-placeholder-count="5">
+<div style="border: 1px solid {{ k.border }}; background: {{ k.bg }}; padding: 18px 20px; border-radius: 12px">
+<div style="font-size: 14px; color: #2B2B2B">{{ k.label }}</div>
+<div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 32px; margin-top: 6px; color: {{ k.color }}">{{ k.value }}</div>
+<div style="font-size: 13px; color: #5E5E5E; margin-top: 4px">{{ k.sub }}</div>
+</div>
+</sc-for>
+</div>
+
+<section id="tendance" aria-labelledby="tendance-titre" style="border: 1px solid #D6D6D6; border-radius: 12px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between">
+<h2 id="tendance-titre" style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px">30-day trend</h2>
+<span style="font-size: 14px; color: #5E5E5E">Each wave is linked to the event that triggered it</span>
+</div>
+<div style="position: relative">
+<svg viewBox="0 0 860 360" role="img" aria-label="{{ chart.aria }}" onMouseMove="{{ chart.onMove }}" onMouseLeave="{{ chart.onLeave }}" style="display: block; width: 100%; height: auto">
+<text x="48" y="40" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#111111">Messages with a red line, per day</text>
+<line x1="48" y1="224" x2="844" y2="224" stroke="#111111" stroke-width="1"></line>
+<line x1="48" y1="134" x2="844" y2="134" stroke="#E4E4E4" stroke-width="1"></line>
+<line x1="48" y1="52" x2="844" y2="52" stroke="#E4E4E4" stroke-width="1"></line>
+<text x="40" y="228" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">0</text>
+<text x="40" y="138" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">{{ chart.hMid }}</text>
+<text x="40" y="56" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">{{ chart.hMax }}</text>
+<path d="{{ chart.hArea }}" fill="#C8102E" fill-opacity="0.10"></path>
+<path d="{{ chart.hLine }}" fill="none" stroke="#C8102E" stroke-width="2" stroke-linejoin="round"></path>
+<text x="48" y="256" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#111111">Green hearts, per day</text>
+<line x1="48" y1="332" x2="844" y2="332" stroke="#111111" stroke-width="1"></line>
+<line x1="48" y1="266" x2="844" y2="266" stroke="#E4E4E4" stroke-width="1"></line>
+<text x="40" y="336" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">0</text>
+<text x="40" y="270" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">{{ chart.gMax }}</text>
+<path d="{{ chart.gArea }}" fill="#1E7A46" fill-opacity="0.12"></path>
+<path d="{{ chart.gLine }}" fill="none" stroke="#1E7A46" stroke-width="2" stroke-linejoin="round"></path>
+<path d="{{ chart.negMarks }}" fill="none" stroke="#C8102E" stroke-width="1.5" stroke-dasharray="4 4"></path>
+<path d="{{ chart.posMarks }}" fill="none" stroke="#1E7A46" stroke-width="1.5" stroke-dasharray="4 4"></path>
+<path d="{{ chart.peaks }}" fill="#C8102E" stroke="#FFFFFF" stroke-width="2"></path>
+<path d="{{ chart.gPeaks }}" fill="#1E7A46" stroke="#FFFFFF" stroke-width="2"></path>
+<text x="48" y="354" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">{{ chart.x0 }}</text>
+<text x="313" y="354" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">{{ chart.x1 }}</text>
+<text x="579" y="354" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">{{ chart.x2 }}</text>
+<text x="844" y="354" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#5E5E5E">{{ chart.x3 }}</text>
+<line x1="{{ chart.hoverX }}" y1="48" x2="{{ chart.hoverX }}" y2="332" stroke="#111111" stroke-width="1" opacity="{{ chart.hoverOpacity }}"></line>
+<path d="{{ chart.hoverDots }}" fill="#111111" stroke="#FFFFFF" stroke-width="2" opacity="{{ chart.hoverOpacity }}"></path>
+<rect x="48" y="44" width="796" height="292" fill="transparent"></rect>
+</svg>
+<sc-for list="{{ chart.badges }}" as="bd" hint-placeholder-count="3">
+<span aria-hidden="true" style="position: absolute; top: 0; left: {{ bd.left }}; transform: translateX(-50%); width: 22px; height: 22px; background: {{ bd.color }}; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; pointer-events: none; border-radius: 6px">{{ bd.n }}</span>
+</sc-for>
+<sc-if value="{{ chart.hasTip }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: absolute; top: 14%; left: {{ chart.tipLeft }}; transform: translateX({{ chart.tipShift }}); background: #FFFFFF; border: 1px solid #D6D6D6; padding: 10px 12px; font-size: 13px; line-height: 1.45; min-width: 180px; max-width: 260px; pointer-events: none; border-radius: 12px">
+<div style="font-weight: 700">{{ chart.tipDate }}</div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 3px; background: #C8102E"></span>Red line</span><span style="font-weight: 700">{{ chart.tipH }}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 3px; background: #1E7A46"></span>Green hearts</span><span style="font-weight: 700">{{ chart.tipG }}</span></div>
+<sc-if value="{{ chart.tipHasEvent }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 6px; padding-top: 6px; border-top: 1px solid #D9D9D9; font-weight: 600">{{ chart.tipEvent }}</div></sc-if>
+</div>
+</sc-if>
+</div>
+
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+<sc-for list="{{ chart.events }}" as="ev" hint-placeholder-count="3">
+<li style="border-top: 3px solid {{ ev.color }}; padding-top: 10px; display: flex; gap: 12px">
+<span aria-hidden="true" style="flex-shrink: 0; width: 24px; height: 24px; background: {{ ev.color }}; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; border-radius: 6px">{{ ev.n }}</span>
+<div style="min-width: 0">
+<div style="font-size: 13px; color: #5E5E5E">{{ ev.date }} · {{ ev.kindLabel }}</div>
+<div style="font-weight: 700; font-size: 15px; margin-top: 2px">{{ ev.label }}</div>
+<div style="font-size: 14px; color: #2B2B2B; margin-top: 2px">{{ ev.impact }}</div>
+</div>
+</li>
+</sc-for>
+</ol>
+
+<details style="font-size: 14px">
+<summary style="cursor: pointer; font-weight: 600; min-height: 32px">See the day-by-day data</summary>
+<div style="overflow-x: auto; max-height: 280px; overflow-y: auto; margin-top: 8px">
+<table style="border-collapse: collapse; width: 100%; font-size: 13px">
+<thead><tr><th scope="col" style="text-align: left; padding: 6px 8px; border-bottom: 1px solid #111111">Day</th><th scope="col" style="text-align: right; padding: 6px 8px; border-bottom: 1px solid #111111">Red line</th><th scope="col" style="text-align: right; padding: 6px 8px; border-bottom: 1px solid #111111">Green hearts</th><th scope="col" style="text-align: left; padding: 6px 8px; border-bottom: 1px solid #111111">Event</th></tr></thead>
+<tbody><tr data-for="{{ chart.rows }}" data-as="row"><td style="padding: 5px 8px; border-bottom: 1px solid #F2F2F2">{{ row.date }}</td><td style="padding: 5px 8px; border-bottom: 1px solid #F2F2F2; text-align: right">{{ row.h }}</td><td style="padding: 5px 8px; border-bottom: 1px solid #F2F2F2; text-align: right">{{ row.g }}</td><td style="padding: 5px 8px; border-bottom: 1px solid #F2F2F2">{{ row.ev }}</td></tr></tbody>
+</table>
+</div>
+</details>
+<p style="margin: 0; font-size: 12px; color: #5E5E5E">Simulated data for the demo.</p>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+
+<section id="messages" style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<h2 style="margin: 0 12px 0 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px">Sorted messages</h2>
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="8">
+<button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}" style="min-height: 44px; padding: 0 14px; font-size: 14px; font-weight: 600; border: 1px solid {{ f.border }}; background: {{ f.bg }}; color: {{ f.color }}; display: flex; align-items: center; gap: 6px; border-radius: 8px">
+<sc-if value="{{ f.heart }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M12 21 C 5 15.5 2 12.3 2 8.3 C 2 5.3 4.3 3 7.2 3 C 9.2 3 10.9 4.1 12 5.8 C 13.1 4.1 14.8 3 16.8 3 C 19.7 3 22 5.3 22 8.3 C 22 12.3 19 15.5 12 21 Z" fill="{{ f.heartColor }}"></path></svg></sc-if>
+{{ f.label }}
+</button>
+</sc-for>
+</div>
+<div role="group" aria-label="Filter by type of hate" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #5E5E5E; margin-right: 4px">Type</span>
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="4">
+<button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="min-height: 44px; padding: 0 12px; font-size: 14px; font-weight: 600; border: 1px solid #111111; background: {{ c.bg }}; color: {{ c.color }}; display: flex; align-items: center; gap: 8px; border-radius: 8px">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ c.icon }}"></path></svg>
+<span>{{ c.label }}</span><span style="font-weight: 800">{{ c.count }}</span>
+</button>
+</sc-for>
+</div>
+
+<sc-for list="{{ items }}" as="m" hint-placeholder-count="7">
+<article style="border: {{ m.border }}; background: {{ m.bg }}; padding: 18px 20px; display: flex; gap: 18px; border-radius: 12px">
+<sc-if value="{{ m.kind }}" hint-placeholder-val="{{ false }}">
+<svg aria-hidden="true" width="40" height="36" viewBox="0 0 24 22" style="flex-shrink: 0"><path d="M12 21 C 5 15.5 2 12.3 2 8.3 C 2 5.3 4.3 3 7.2 3 C 9.2 3 10.9 4.1 12 5.8 C 13.1 4.1 14.8 3 16.8 3 C 19.7 3 22 5.3 22 8.3 C 22 12.3 19 15.5 12 21 Z" fill="#1E7A46"></path></svg>
+</sc-if>
+<sc-if value="{{ m.notKind }}" hint-placeholder-val="{{ true }}">
+<span aria-hidden="true" style="display: flex; gap: 3px; flex-shrink: 0; padding-top: 2px; width: 40px">
+<sc-for list="{{ m.bars }}" as="b" hint-placeholder-count="5"><span style="width: 6px; height: 34px; background: {{ b.color }}"></span></sc-for>
+</span>
+</sc-if>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: #5E5E5E">
+<span style="font-weight: 700; color: {{ m.levelColor }}">{{ m.levelLabel }}</span>
+<sc-for list="{{ m.tags }}" as="tg" hint-placeholder-count="1"><span style="display: inline-flex; align-items: center; gap: 4px; border: 1px solid #111111; padding: 0 6px; color: #111111; font-weight: 600; border-radius: 6px"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ tg.icon }}"></path></svg>{{ tg.label }}</span></sc-for>
+<span>{{ m.platform }}</span><span>{{ m.author }}</span><span>{{ m.time }}</span>
+</div>
+<sc-if value="{{ m.shown }}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; font-size: 16px; line-height: 1.5">“{{ m.text }}”</p>
+</sc-if>
+<sc-if value="{{ m.hidden }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5E5E5E; background: #F2F2F2; padding: 10px 12px; border-radius: 8px">Content hidden to protect you. {{ m.why }}</p>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<sc-if value="{{ m.canReveal }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ m.toggle }}" style="min-height: 44px; padding: 0 14px; font-size: 14px; font-weight: 600; border: 1px solid #111111; background: #FFFFFF; color: #111111; border-radius: 8px">{{ m.toggleLabel }}</button>
+</sc-if>
+<span style="font-size: 14px; color: {{ m.statusColor }}; font-weight: {{ m.statusWeight }}">{{ m.status }}</span>
+<sc-if value="{{ m.canLove }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ m.openLove }}" aria-expanded="{{ m.loveExpanded }}" style="min-height: 44px; padding: 0 14px; font-size: 14px; font-weight: 700; border: 1.5px solid #1E7A46; background: {{ m.loveBg }}; color: {{ m.loveColor }}; display: flex; align-items: center; gap: 8px; border-radius: 8px"><svg aria-hidden="true" width="16" height="15" viewBox="0 0 24 22"><path d="M12 21 C 5 15.5 2 12.3 2 8.3 C 2 5.3 4.3 3 7.2 3 C 9.2 3 10.9 4.1 12 5.8 C 13.1 4.1 14.8 3 16.8 3 C 19.7 3 22 5.3 22 8.3 C 22 12.3 19 15.5 12 21 Z" fill="{{ m.heartFill }}"></path></svg>{{ m.loveLabel }}</button>
+</sc-if>
+<sc-if value="{{ m.noLove }}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 13px; color: #5E5E5E">{{ m.noLoveText }}</span>
+</sc-if>
+</div>
+<sc-if value="{{ m.composing }}" hint-placeholder-val="{{ false }}">
+<div style="border: 1.5px solid #1E7A46; background: #EEF7F1; padding: 14px; display: flex; flex-direction: column; gap: 10px; border-radius: 12px">
+<label for="{{ m.draftId }}" style="font-size: 13px; font-weight: 700; color: #1E7A46">Reply suggested by Red Line · {{ m.editHint }}</label>
+<textarea id="{{ m.draftId }}" rows="3" value="{{ m.draft }}" onChange="{{ m.onDraft }}" style="font: inherit; font-size: 15px; line-height: 1.5; padding: 10px 12px; border: 1px solid #1E7A46; background: #FFFFFF; color: #111111; resize: vertical; border-radius: 8px"></textarea>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{ m.send }}" style="min-height: 44px; padding: 0 16px; font-size: 14px; font-weight: 700; border: 1.5px solid #1E7A46; background: #1E7A46; color: #FFFFFF; border-radius: 8px">{{ m.sendLabel }}</button>
+<button type="button" onClick="{{ m.next }}" style="min-height: 44px; padding: 0 14px; font-size: 14px; font-weight: 600; border: 1px solid #111111; background: #FFFFFF; color: #111111; border-radius: 8px">Another suggestion</button>
+<button type="button" onClick="{{ m.cancel }}" style="min-height: 44px; padding: 0 14px; font-size: 14px; font-weight: 600; border: 1px solid #D9D9D9; background: #FFFFFF; color: #111111; border-radius: 8px">Cancel</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ m.sent }}" hint-placeholder-val="{{ false }}">
+<div style="border-left: 2px solid #1E7A46; padding: 4px 0 4px 12px; font-size: 14px; line-height: 1.5">
+<div style="font-weight: 700; color: #1E7A46">{{ m.sentLabel }}</div>
+<div style="color: #2B2B2B">“{{ m.sentText }}”</div>
+</div>
+</sc-if>
+</div>
+</article>
+</sc-for>
+<sc-if value="{{ noItems }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 20px; border: 1px dashed #5E5E5E; font-size: 15px; color: #2B2B2B; border-radius: 8px">No message in this example matches these filters. <button type="button" onClick="{{ resetFilters }}" style="min-height: 44px; padding: 0 12px; margin-left: 6px; border: 1px solid #111111; background: #FFFFFF; color: #111111; font-weight: 600; border-radius: 8px">Show all</button></p>
+</sc-if>
+</section>
+
+<aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+
+<div id="coeurs" style="border: 1.5px solid #1E7A46; background: #EEF7F1; padding: 20px; display: flex; flex-direction: column; gap: 10px; border-radius: 12px">
+<div style="display: flex; align-items: center; gap: 10px">
+<svg aria-hidden="true" width="26" height="24" viewBox="0 0 24 22"><path d="M12 21 C 5 15.5 2 12.3 2 8.3 C 2 5.3 4.3 3 7.2 3 C 9.2 3 10.9 4.1 12 5.8 C 13.1 4.1 14.8 3 16.8 3 C 19.7 3 22 5.3 22 8.3 C 22 12.3 19 15.5 12 21 Z" fill="#1E7A46"></path></svg>
+<h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px">Green hearts</h2>
+<span style="margin-left: auto; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 24px; color: #1E7A46">{{ p.hearts }}</span>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #2B2B2B">Kind messages highlighted this week. For every hateful message, {{ p.ratio }}.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #111111; font-weight: 600">“{{ p.bestHeart }}”</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #2B2B2B; border-top: 1px solid #B9DCC6; padding-top: 10px"><strong>{{ p.calmLabel }}:</strong> {{ p.calmDef }}</p>
+<button type="button" onClick="{{ showHearts }}" style="min-height: 44px; border: 1.5px solid #1E7A46; background: #1E7A46; color: #FFFFFF; font-weight: 700; font-size: 14px; border-radius: 8px">See only the green hearts</button>
+</div>
+
+<sc-if value="{{ p.teen }}" hint-placeholder-val="{{ false }}">
+<div style="border: 1px solid #D6D6D6; padding: 20px; display: flex; flex-direction: column; gap: 14px; border-radius: 12px">
+<div>
+<h2 style="margin: 0 0 4px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 20px">Safeguards</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5E5E5E">Chosen with Émilie-Rose and her parents. She is notified of every action.</p>
+</div>
+<sc-for list="{{ parades }}" as="pa" hint-placeholder-count="4">
+<div style="border-top: 1px solid #D9D9D9; padding-top: 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; gap: 12px; align-items: flex-start; justify-content: space-between">
+<div style="min-width: 0">
+<div style="font-weight: 700; font-size: 15px">{{ pa.title }}</div>
+<div style="font-size: 14px; line-height: 1.45; color: #2B2B2B; margin-top: 2px">{{ pa.text }}</div>
+</div>
+<button type="button" role="switch" aria-checked="{{ pa.checked }}" aria-label="{{ pa.title }}" onClick="{{ pa.toggle }}" style="flex-shrink: 0; min-width: 72px; min-height: 44px; border: 1px solid {{ pa.border }}; background: {{ pa.bg }}; color: {{ pa.color }}; font-weight: 700; font-size: 13px; border-radius: 8px">{{ pa.state }}</button>
+</div>
+<sc-if value="{{ pa.hasPreview }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 14px; line-height: 1.5; background: #F2F2F2; padding: 10px 12px; color: #111111; border-radius: 8px">{{ pa.preview }}</p>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<div style="border: 1px solid #D6D6D6; padding: 20px; border-radius: 12px">
+<h2 style="margin: 0 0 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px">Breakdown</h2>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{ dist }}" as="d" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 14px">
+<span style="width: 92px; flex-shrink: 0; color: #2B2B2B">{{ d.label }}</span>
+<span style="flex: 1; height: 10px; background: #F2F2F2; overflow: hidden"><span style="display: block; height: 10px; width: {{ d.width }}; background: {{ d.color }}"></span></span>
+<span style="width: 44px; text-align: right; font-weight: 600">{{ d.count }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div id="recidivistes" style="border: 1px solid #D6D6D6; padding: 20px; border-radius: 12px">
+<h2 style="margin: 0 0 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px">Repeat offenders</h2>
+<sc-for list="{{ p.repeaters }}" as="r" hint-placeholder-count="3">
+<div style="padding: 10px 0; border-top: 1px solid #F2F2F2; font-size: 14px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="font-weight: 600">{{ r.handle }}</span><span style="color: #5E5E5E; text-align: right">{{ r.info }}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ r.profile }}" as="rp" hint-placeholder-count="2"><span style="display: inline-flex; align-items: center; gap: 4px; background: #F2F2F2; padding: 2px 8px; font-size: 13px; color: #111111; border-radius: 6px"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ rp.icon }}"></path></svg>{{ rp.label }} <strong>{{ rp.count }}</strong></span></sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div id="dossier" style="border: 1.5px solid #C8102E; padding: 20px; display: flex; flex-direction: column; gap: 12px; border-radius: 12px">
+<h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px">{{ p.dossierTitle }}</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #2B2B2B">{{ p.dossierText }}</p>
+<a class="rl-btn" href="evidence-file.html" style="background: #C8102E; color: #FFFFFF; text-decoration: none; padding: 13px 16px; font-weight: 600; text-align: center; border-radius: 8px">{{ p.dossierCta }}</a>
+<span style="font-size: 13px; color: #5E5E5E; text-align: center">Example: Collette’s file</span>
+<a href="#dossier" style="color: #111111; text-align: center; font-size: 14px; padding: 8px">Talk to a Red Line counsellor</a>
+</div>
+</aside>
+
+</div>
+</div>
+</sc-if>
+<p style="margin: 0; font-size: 13px; color: #5E5E5E">Mockup — fictional people, accounts and messages.</p>
+</main>
+</div>
+</template>
+<script src="dc.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { persona: 'collette', filter: 'all', cat: null, revealed: {}, parades: { parents: true, ecole: true, soutien: true, reponse: false }, hover: null, love: {}, drafts: {}, sent: {}, paused: false };
+  }
+  data() {
+    return {
+      collette: {
+        short: 'Collette', tag: 'Weather presenter', name: 'Collette', role: 'Weather presenter', platforms: 'Instagram, Facebook connected',
+        greeting: 'Hello Collette', teen: false,
+        waveTime: '7:52 a.m.', waveText: 'Your 7:40 a.m. freezing rain forecast is triggering a wave: 38 messages with a red line in 2 hours, six times more than usual. They’re already hidden.', waveVals: [3, 2, 4, 3, 2, 3, 4, 3, 5, 14, 22, 16], team: [['Julie Tremblay', 'researcher, read-only']], pauseTitle: 'Pause mode on, Collette.', pauseText: 'Take all the time you need. Nothing shows up here anymore, and no notifications will disturb you.', pauseLine1: 'Red Line keeps reading and sorting everything for you.', pauseLine2: 'If there’s a serious threat, your trusted person is notified.',
+        trend: { seed: 3, hb: 10, gb: 150, ev: [[13, 'neg', 'Announcement of the “storm of the century”', 160, 1.6], [16, 'pos', 'The storm hits as forecast: thank-yous pour in', 420, 2], [24, 'neg', 'Freezing rain forecast for the weekend', 45, 1.3]] }, hearts: '1,240', ratio: 'nearly eight messages thank you',
+        alertTitle: 'New level 5 threat, 12 minutes ago',
+        alertText: 'Reviewed by our team. The evidence file is ready. Your trusted person has been notified.', alertCta: 'See the file',
+        kpis: [['Comments read', '31,406', 'Instagram and Facebook', '#111111'], ['Green hearts', '1,240', 'Highlighted', 'heart'], ['With a red line', '162', 'Hidden from your feed', '#C8102E'], ['Threats (levels 4–5)', '9', 'All reviewed by the team', '#8E0E19'], ['Repeat offenders', '6', '3 messages or more', '#111111'], ['Harassers calmed', '14', 22, 'calm']],
+        counts: [89, 41, 23, 7, 2],
+        repeaters: [['@gilles.qc.1974', '14 messages · level 3', [['misogynie', 12], ['apparence', 5]]], ['@orage_noir_77', '5 messages · level 5', [['misogynie', 3], ['mepris', 2]]], ['@meteo_mensonge', '6 messages · level 4', [['mepris', 6]]]],
+        cats: { misogynie: 71, mepris: 64, apparence: 38 },
+        tags: [[], [], [], ['misogynie'], ['apparence', 'mepris'], ['mepris'], []],
+        dossierTitle: 'Evidence file', dossierText: '9 level 4 and 5 messages, timestamped, with screenshots, links and account IDs. Ready to hand over to the police or a lawyer.', dossierCta: 'Export the file (PDF)',
+        msgs: [
+          [-1, 'Instagram · comment', '@jardin_de_suzanne', '20 min ago', 'Thank you Collette! Thanks to you, I brought my tomatoes in just before the storm.'],
+          [5, 'Instagram · direct message', '@orage_noir_77', '12 min ago', 'Forecast rain again on Saturday and I’ll be waiting for you outside the station. You won’t make it home.', 'Confirmed by the team · added to the file'],
+          [4, 'Facebook · comment', '@meteo_mensonge', '2 hours ago', 'We know you take the metro in Longueuil every morning. Watch yourself.', 'Under review by the team'],
+          [3, 'Instagram · comment', '@gilles.qc.1974', '5 hours ago', 'Another woman who should stay home instead of ruining our weekends. I’m going to comment on every one of your videos.', '14th message from this account · reported to Instagram'],
+          [2, 'Facebook · comment', '@denis_r', 'yesterday', 'You incompetent fool, are you paid to get it wrong or what?', 'Hidden from your feed'],
+          [1, 'Instagram · comment', '@soleil_svp', 'yesterday', 'Rain again? Seriously, get a new job.', 'Hidden from your feed'],
+          [0, 'Facebook · comment', '@m.tremblay', 'yesterday', 'You forecast 20 mm and we got 2. Time to take another look at your models.', 'Legitimate criticism · left visible']
+        ]
+      },
+      depute: {
+        short: 'Pierre-Marc St-Paul', tag: 'MNA', name: 'Pierre-Marc St-Paul', role: 'MNA · budget week', platforms: 'Facebook, X, Instagram connected',
+        greeting: 'Hello Pierre-Marc', teen: false,
+        waveTime: '8:40 a.m.', waveText: 'Your 8:15 a.m. radio interview on the budget is triggering a wave: 412 messages with a red line in 3 hours, five times more than usual.', waveVals: [40, 38, 45, 42, 39, 44, 41, 50, 120, 210, 260, 230], team: [['Marie-Ève Roy', 'political aide, full management'], ['National Assembly Security', 'levels 4 and 5 only']], pauseTitle: 'Pause mode on, Pierre-Marc.', pauseText: 'Your team is keeping watch. Nothing shows up here for you during the pause.', pauseLine1: 'Marie-Ève Roy still receives the daily summary.', pauseLine2: 'Serious threats are forwarded to National Assembly Security.',
+        trend: { seed: 7, hb: 140, gb: 380, ev: [[14, 'neg', 'Budget tabled', 600, 2.5], [21, 'neg', 'Photo: eating ice cream in the middle of budget week', 1100, 1.4], [26, 'pos', 'Visit to a long-term care home in his riding', 400, 1.5]] }, hearts: '3,410', ratio: 'almost three messages encourage you',
+        alertTitle: 'Level 5 threat targeting your riding office',
+        alertText: 'Confirmed by our team. File ready for National Assembly Security and the police. Your political aide has been notified.', alertCta: 'See the file',
+        kpis: [['Comments read', '118,230', 'Peak on budget day', '#111111'], ['Green hearts', '3,410', 'Highlighted', 'heart'], ['With a red line', '1,204', 'Hidden from your feed', '#C8102E'], ['Threats (levels 4–5)', '31', 'All reviewed by the team', '#8E0E19'], ['Coordinated attack', '1', '212 accounts, same message', '#111111'], ['Harassers calmed', '31', 58, 'calm']],
+        counts: [612, 388, 173, 27, 4],
+        repeaters: [['Group “Out with St-Paul”', '212 accounts · level 3', [['politique', 212]]], ['@vrai_contribuable', '9 messages · level 4', [['politique', 9], ['homophobie', 4]]], ['@patriote_1608', '3 messages · level 5', [['homophobie', 3], ['politique', 3]]]],
+        cats: { politique: 640, mepris: 310, homophobie: 234, apparence: 120 },
+        tags: [[], ['politique'], ['politique'], ['politique'], ['homophobie', 'mepris'], ['politique'], []],
+        dossierTitle: 'Evidence file', dossierText: '31 level 4 and 5 messages and the record of the coordinated attack, timestamped. Ready for National Assembly Security, the police or a lawyer.', dossierCta: 'Export the file (PDF)',
+        msgs: [
+          [-1, 'Facebook · comment', '@helene.gagnon', '1 hour ago', 'Thank you for coming to the long-term care home last week. My father still talks about it. Hang in there.'],
+          [5, 'X · reply', '@patriote_1608', '40 min ago', 'If your budget passes, I’ll take care of you personally. You won’t finish your term.', 'Confirmed by the team · forwarded to security'],
+          [4, 'Facebook · comment', '@vrai_contribuable', '3 hours ago', 'We know where your riding office is. We’re coming to have a talk with you, and not a nice one.', 'Under review by the team'],
+          [3, 'Facebook · 212 identical comments', 'Group “Out with St-Paul”', 'since yesterday', 'Everybody on his page. We don’t let up until he resigns.', 'Coordinated attack detected · reported to Meta'],
+          [2, 'X · reply', '@jf_b', 'yesterday', 'You clown. Go back to your Gay Village instead of writing budgets.', 'Hidden from your feed'],
+          [1, 'Instagram · comment', '@luc.marois', 'yesterday', 'Another out-of-touch politician living off our backs.', 'Hidden from your feed'],
+          [0, 'Facebook · comment', '@citoyenne.abitibi', 'yesterday', 'Your budget completely forgets the regions. Explain to us why.', 'Legitimate criticism · left visible']
+        ]
+      },
+      chef: {
+        short: 'Alberto', tag: 'Chef, entrepreneur, TV host', name: 'Alberto', role: 'Chef, entrepreneur, TV host', platforms: 'Instagram, TikTok, YouTube connected',
+        greeting: 'Hello Alberto', teen: false,
+        waveTime: '9:35 a.m.', waveText: 'Your saucepan video posted at 9 a.m. is triggering a wave: 96 messages with a red line in 2 hours, four times more than usual. Good news: 640 green hearts are coming in at the same time.', waveVals: [10, 12, 9, 11, 13, 10, 12, 11, 14, 38, 52, 47], team: [['Karim Haddad', 'manager, full management'], ['Communications team', 'read-only']], pauseTitle: 'Pause mode on, Alberto.', pauseText: 'Get back to your stove. Nothing shows up here during the pause.', pauseLine1: 'Karim Haddad keeps handling the reports.', pauseLine2: 'If there’s a serious threat, you and Karim are notified.',
+        trend: { seed: 11, hb: 40, gb: 700, ev: [[8, 'neg', 'Wooden spatula launch', 220, 2], [20, 'neg', 'Launch of his new saucepan', 500, 1.5], [22, 'pos', 'Saucepan demo on his show', 1500, 1.6]] }, hearts: '5,980', ratio: 'more than twelve messages applaud you',
+        alertTitle: 'Level 5 threat received, 25 minutes ago',
+        alertText: 'Confirmed by our team. File ready for the police. A wave of fake reviews of your spatula is also under way.', alertCta: 'See the file',
+        kpis: [['Comments read', '64,870', 'Since the spatula launch', '#111111'], ['Green hearts', '5,980', 'Highlighted', 'heart'], ['With a red line', '486', 'Hidden from your feed', '#C8102E'], ['Threats (levels 4–5)', '5', 'All reviewed by the team', '#8E0E19'], ['Fake accounts detected', '22', 'Created in under 24 hours', '#111111'], ['Harassers calmed', '19', 26, 'calm']],
+        counts: [301, 129, 51, 4, 1],
+        repeaters: [['22 accounts created yesterday', 'same text · level 3', [['mepris', 22]]], ['@vrai_chef_mtl', '11 messages · level 2', [['racisme', 8], ['mepris', 11]]], ['@spatule_de_trop', '2 messages · level 5', [['mepris', 2]]]],
+        cats: { mepris: 260, racisme: 142, apparence: 61 },
+        tags: [[], ['mepris'], [], ['mepris'], ['racisme', 'mepris'], ['mepris'], []],
+        dossierTitle: 'Evidence file', dossierText: '5 threats and the record of the 22 fake accounts, timestamped. Ready for the police, a lawyer or the fraud department of the sales platforms.', dossierCta: 'Export the file (PDF)',
+        msgs: [
+          [-1, 'YouTube · comment', '@famille.roy', '2 hours ago', 'My 10-year-old daughter cooks with your spatula every Sunday. Thank you for giving her a love of cooking!'],
+          [5, 'Instagram · direct message', '@spatule_de_trop', '25 min ago', 'I’m going to shove your spatula down your throat, right in front of your cameras.', 'Confirmed by the team · added to the file'],
+          [4, 'TikTok · comment', '@anonyme_9821', '4 hours ago', 'I know where your restaurant is. Shame if it burned down.', 'Under review by the team'],
+          [3, 'YouTube · 22 identical comments', '22 accounts created yesterday', 'since yesterday', 'SCAM. Don’t buy. Alberto is a fraud.', 'Fake review campaign detected · reported'],
+          [2, 'Instagram · comment', '@vrai_chef_mtl', 'yesterday', 'Arrogant sellout. Go back home and make your pasta, you didn’t invent anything.', 'Hidden from your feed'],
+          [1, 'TikTok · comment', '@nico.cuisine', 'yesterday', '$50 for a piece of wood. You’d have to be an idiot to buy that.', 'Hidden from your feed'],
+          [0, 'YouTube · comment', '@marie.l', 'yesterday', 'I bought the spatula and it split after two weeks. Disappointed.', 'Legitimate criticism · left visible']
+        ]
+      },
+      ado: {
+        short: 'Émilie-Rose', tag: 'Grade 9 student', name: 'Émilie-Rose Gauthier-Larochelle', role: 'Student · supported youth account', platforms: 'Instagram, TikTok connected · parents linked',
+        greeting: 'Hi Émilie-Rose', teen: true,
+        waveTime: '10:05 a.m.', waveText: 'The photo shared this morning is triggering a wave: 14 messages with a red line in one hour. Your parents have been notified and the messages are hidden.', waveVals: [0, 1, 0, 0, 1, 0, 1, 0, 2, 6, 9, 7], team: [['Your parents', 'alerts from level 3']], pauseTitle: 'Pause mode on, Émilie-Rose.', pauseText: 'You’re allowed to take a breather. Nothing shows up here anymore, and your phone stays quiet.', pauseLine1: 'Red Line keeps watching out for you.', pauseLine2: 'Your parents are still notified if there’s a serious message. Tel-jeunes, Quebec’s youth helpline: 1-800-263-2266.',
+        trend: { seed: 5, hb: 8, gb: 4, ev: [[12, 'neg', 'Group “Everybody hates É-R” created', 30, 3], [25, 'neg', 'Photo of her shared without her consent', 45, 1.8], [27, 'pos', 'Her friends rally to support her', 20, 1.5]] }, hearts: '46', ratio: 'there are also people who love you and tell you so',
+        alertTitle: 'Level 5 message: incitement to suicide, 8 minutes ago',
+        alertText: 'Your parents have been notified, as you chose. You’re not alone: Tel-jeunes, Quebec’s youth helpline, 1-800-263-2266, day and night.', alertCta: 'See what was done',
+        kpis: [['Messages read', '2,314', 'Instagram and TikTok', '#111111'], ['Green hearts', '46', 'Highlighted for you', 'heart'], ['With a red line', '97', 'Hidden from your feed', '#C8102E'], ['Levels 4–5', '4', 'Parents notified', '#8E0E19'], ['Students involved', '5', 'Same school', '#111111'], ['Authors calmed', '2', 3, 'calm']],
+        counts: [38, 31, 24, 3, 1],
+        repeaters: [['Group “Everybody hates É-R”', '34 members · level 3', [['exclusion', 34], ['apparence', 20]]], ['Account A (student)', '12 messages · level 4', [['apparence', 7], ['exclusion', 5]]], ['Account B (student)', '1 message · level 5', [['exclusion', 1]]]],
+        cats: { exclusion: 52, apparence: 41, misogynie: 9 },
+        tags: [[], ['exclusion'], [], ['exclusion', 'apparence'], ['apparence'], ['exclusion'], []],
+        dossierTitle: 'File for the school and parents', dossierText: 'Sorted, timestamped messages, with account identities protected. Ready for the school administration under its anti-bullying plan, and for the police at levels 4 and 5.', dossierCta: 'Prepare the file (PDF)',
+        msgs: [
+          [-1, 'Instagram · direct message', 'Léa (friend)', '5 min ago', 'You’re my best friend and I’m with you. Let’s have lunch together tomorrow, OK?'],
+          [5, 'Instagram · direct message', 'Account B (student)', '8 min ago', 'You should just disappear for good. Nobody would miss you.', 'Parents notified · Red Line counsellor in contact'],
+          [4, 'Instagram · direct message', 'Account A (student)', '2 hours ago', 'We’ll be waiting for you after school behind the gym.', 'Parents notified · reported to the school'],
+          [3, 'Instagram · group', 'Group of 34 students', 'since Monday', 'Group “Everybody hates É-R”. Send your worst photo of her.', 'Reported to Instagram and the school'],
+          [2, 'TikTok · comment', 'Account C (student)', 'yesterday', 'You’re so ugly, go hide.', 'Hidden from your feed'],
+          [1, 'TikTok · comment', 'Account D (student)', 'yesterday', 'Nobody invited you, get it.', 'Hidden from your feed'],
+          [0, 'Instagram · direct message', 'Thomas (soccer team)', 'yesterday', 'Practice moved to 5 p.m. tomorrow.', 'No red line']
+        ]
+      }
+    };
+  }
+  replies() {
+    return {
+      'You incompetent fool': ['I do get it wrong sometimes, it’s true: weather is still a matter of probabilities. I hope you have a lovely weekend anyway, sunshine or not!', 'I promise I do my best every day. And if Saturday is rainy, I hope you’ll have a good movie and a hot chocolate.'],
+      'Rain again': ['Believe me, I’d love to be announcing sunshine! I’ll save you some for next week.', 'I’m not the one in charge of the clouds, but I understand the disappointment. Let’s keep our fingers crossed together for what’s next!'],
+      'You clown': ['I understand this budget makes you angry. My door is still open: write to my office and I’ll answer you personally.', 'Thank you for taking the time to write to me, even in anger. Tell me what affects you most in this budget: I want to hear it.'],
+      'Another out-of-touch politician': ['I want to stay close to the people of my riding. Come see me during my next office hours, I’d like to hear what you have to say.', 'I don’t claim to have all the answers. If you have a concrete idea, I’m all ears.'],
+      'Arrogant sellout': ['You’re right about one thing: I didn’t invent the spatula! I just wanted to make a beautiful one, made here. Happy cooking!', 'Thanks for stopping by anyway. If you ever want to try it, I’ll invite you to a demo at the restaurant.'],
+      '$50 for': ['It’s local maple wood, crafted by an artisan. I understand it’s not for every budget, and that’s OK!', 'A piece of wood that’ll last for years, I hope! And if you prefer your old spoon, it’ll do the job just fine too.'],
+      'You’re so ugly': ['I’m not going to hide. I hope your day is nicer than your message.', 'That hurts to read. I’d rather believe you’re better than this message.'],
+      'Nobody invited you': ['No big deal, I’ll have a nice evening anyway. Have a nice evening too.', 'OK. If you ever want to really talk, I’m here.']
+    };
+  }
+  renderVals() {
+    var self = this;
+    var all = this.data();
+    var pid = this.state.persona;
+    var src = all[pid];
+    var GREEN = '#1E7A46';
+    var names = ['No line', 'Uncalled for', 'Insult', 'Harassment', 'Intimidation', pid === 'ado' ? 'Serious danger' : 'Death threat'];
+    var colors = ['#5E5E5E', '#8A6A1F', '#B4531A', '#C8102E', '#8E0E19', '#6A0A12'];
+    var order = ['collette', 'depute', 'chef', 'ado'];
+    var personas = order.map(function (id) {
+      var sel = id === pid;
+      return { short: all[id].short, tag: all[id].tag, pressed: sel ? 'true' : 'false', bg: sel ? '#111111' : '#FFFFFF', color: sel ? '#FFFFFF' : '#111111', pick: function () { self.setState({ persona: id, filter: 'all', cat: null, hover: null, love: {} }); } };
+    });
+    var sentCount = Object.keys(this.state.sent).filter(function (k) { return k.indexOf(pid) === 0 && self.state.sent[k]; }).length;
+    var CATS = {
+      misogynie: { label: 'Misogyny', short: 'Misogyny', icon: 'M12 3a5 5 0 1 0 0 10a5 5 0 1 0 0-10 M12 13v8 M8.5 17.5h7' },
+      homophobie: { label: 'Homophobia', short: 'Homophobia', icon: 'M9 6a6 6 0 1 0 0 12a6 6 0 1 0 0-12 M15 6a6 6 0 1 0 0 12a6 6 0 1 0 0-12' },
+      racisme: { label: 'Racism and xenophobia', short: 'Racism', icon: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M3 12h18 M12 3c3.5 3.5 3.5 14.5 0 18 M12 3c-3.5 3.5-3.5 14.5 0 18' },
+      politique: { label: 'Political hate', short: 'Political', icon: 'M4 11h16v10H4z M8 11V4h8v7 M10 7.5h4' },
+      apparence: { label: 'Physical appearance', short: 'Appearance', icon: 'M2 12s3.6-6.5 10-6.5 10 6.5 10 6.5-3.6 6.5-10 6.5S2 12 2 12z M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6' },
+      mepris: { label: 'Professional contempt', short: 'Contempt', icon: 'M7 13V4 M7 13l4.5 7c1.2 0 2-1 1.7-2.2L12.5 15H18a2 2 0 0 0 2-2.3l-1-6A2 2 0 0 0 17 5H7 M3 4h4v9H3z' },
+      exclusion: { label: 'Exclusion', short: 'Exclusion', icon: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M5.6 5.6l12.8 12.8' }
+    };
+    var catSel = this.state.cat;
+    var cats = Object.keys(src.cats).map(function (id) {
+      var sel = id === catSel;
+      return { id: id, label: CATS[id].label, icon: CATS[id].icon, count: String(src.cats[id]).replace(/\B(?=(\d{3})+(?!\d))/g, ','), pressed: sel ? 'true' : 'false', bg: sel ? '#111111' : '#FFFFFF', color: sel ? '#FFFFFF' : '#111111',
+        pick: function () { self.setState({ cat: sel ? null : id }); } };
+    });
+    var kindMsg = src.msgs.filter(function (m) { return m[0] === -1; })[0];
+    var p = Object.assign({}, src, {
+      bestHeart: kindMsg ? kindMsg[4] : '',
+      calmLabel: pid === 'ado' ? 'Authors calmed' : 'Harassers calmed',
+      calmDef: 'people who haven’t written a message with a red line in the 30 days following ' + (pid === 'ado' ? 'a reply with kindness.' : 'a reply with love.'),
+      kpis: src.kpis.map(function (k) {
+        var h = k[3] === 'heart', calm = k[3] === 'calm';
+        if (calm) {
+          var total = k[2] + sentCount;
+          return { label: k[0], value: k[1], sub: 'out of ' + total + (pid === 'ado' ? ' replies with kindness' : ' replies with love'), color: GREEN, border: GREEN, bg: '#FFFFFF' };
+        }
+        return { label: k[0], value: k[1], sub: k[2], color: h ? GREEN : k[3], border: h ? GREEN : '#D6D6D6', bg: h ? '#EEF7F1' : '#FFFFFF' };
+      }),
+      team: src.team.map(function (x) { return { name: x[0], role: x[1] }; }),
+      wavePath: (function (v) { var mx = Math.max.apply(null, v); return v.map(function (y, i) { return (i ? 'L' : 'M') + (i * 200 / (v.length - 1)).toFixed(1) + ' ' + (50 - y / mx * 44).toFixed(1); }).join(' '); })(src.waveVals),
+      waveAria: 'Messages with a red line per hour over 12 hours: steady, then a sharp rise in the last three hours.',
+      repeaters: src.repeaters.map(function (r) { return { handle: r[0], info: r[1], profile: (r[2] || []).map(function (x) { return { label: CATS[x[0]].short, icon: CATS[x[0]].icon, count: x[1] }; }) }; })
+    });
+    var filter = this.state.filter;
+    var revealed = this.state.revealed;
+    var items = src.msgs.map(function (m, i) {
+      return { id: pid + i, n: m[0], platform: m[1], author: m[2], time: m[3], text: m[4], status: m[5] || '', tagIds: (src.tags && src.tags[i]) || [] };
+    }).filter(function (m) { return (filter === 'all' || m.n === filter) && (!catSel || m.tagIds.indexOf(catSel) !== -1); }).map(function (m) {
+      var kind = m.n === -1;
+      var bars = [];
+      for (var i = 0; i < 5; i++) bars.push({ color: i < m.n ? '#C8102E' : '#E4E4E4' });
+      var sensitive = m.n >= 3;
+      var rep = self.replies(), sugg = null;
+      Object.keys(rep).forEach(function (k) { if (m.text.indexOf(k) === 0) sugg = rep[k]; });
+      var lv = self.state.love[m.id], sentTxt = self.state.sent[m.id];
+      var teenP = pid === 'ado';
+      var loveOk = (m.n === 1 || m.n === 2) && !!sugg && !sentTxt;
+      var draft = self.state.drafts[m.id] !== undefined ? self.state.drafts[m.id] : (sugg ? sugg[lv || 0] : '');
+      var setLove = function (v) { var n = Object.assign({}, self.state.love); n[m.id] = v; return n; };
+      var love = {
+        canLove: loveOk, loveExpanded: lv !== undefined ? 'true' : 'false',
+        loveLabel: teenP ? 'Reply with kindness' : 'Reply with love',
+        loveBg: lv !== undefined ? '#1E7A46' : '#FFFFFF', loveColor: lv !== undefined ? '#FFFFFF' : '#1E7A46', heartFill: lv !== undefined ? '#FFFFFF' : '#1E7A46',
+        noLove: m.n >= 3, noLoveText: m.n >= 4 ? (teenP ? 'Don’t reply: this message is evidence.' : 'Don’t reply: this message is evidence.') : 'No reply advised: we don’t feed harassment.',
+        composing: loveOk && lv !== undefined, draft: draft, draftId: 'draft-' + m.id,
+        editHint: teenP ? 'you can edit it' : 'you can edit it',
+        sendLabel: teenP ? 'Send to my parents for approval' : 'Send the reply',
+        sent: !!sentTxt, sentText: sentTxt || '',
+        sentLabel: teenP ? 'Reply waiting for your parents’ approval' : 'Reply sent with love',
+        openLove: function () { self.setState({ love: setLove(lv !== undefined ? undefined : 0) }); },
+        next: function () { var d = Object.assign({}, self.state.drafts); delete d[m.id]; self.setState({ love: setLove(((lv || 0) + 1) % sugg.length), drafts: d }); },
+        cancel: function () { var d = Object.assign({}, self.state.drafts); delete d[m.id]; self.setState({ love: setLove(undefined), drafts: d }); },
+        onDraft: function (e) { var d = Object.assign({}, self.state.drafts); d[m.id] = e.target.value; self.setState({ drafts: d }); },
+        send: function () { var s = Object.assign({}, self.state.sent); s[m.id] = draft; self.setState({ sent: s, love: setLove(undefined) }); }
+      };
+      var open = !sensitive || !!revealed[m.id];
+      return Object.assign({}, m, love, {
+        kind: kind, notKind: !kind,
+        tags: m.tagIds.map(function (x) { return { label: CATS[x].short, icon: CATS[x].icon }; }), bars: bars,
+        border: kind ? '1.5px solid ' + GREEN : '1px solid #D9D9D9',
+        bg: kind ? '#EEF7F1' : '#FFFFFF',
+        levelLabel: kind ? 'Green heart · kind message' : (m.n === 0 ? '' : m.n + (m.n === 1 ? ' line · ' : ' lines · ')) + names[m.n],
+        levelColor: kind ? GREEN : colors[m.n],
+        status: kind ? (pid === 'ado' ? 'Highlighted at the top of your feed' : 'Highlighted at the top of your feed') : m.status,
+        statusColor: kind ? GREEN : '#2B2B2B',
+        statusWeight: kind ? '700' : '400',
+        shown: open, hidden: !open,
+        why: 'Level ' + m.n + ': ' + (names[m.n] || '').toLowerCase() + '.',
+        canReveal: sensitive,
+        toggleLabel: open ? 'Hide' : 'Show message',
+        toggle: function () {
+          var next = Object.assign({}, self.state.revealed);
+          next[m.id] = !next[m.id];
+          self.setState({ revealed: next });
+        }
+      });
+    });
+    var fdefs = [{ v: 'all', label: 'All' }, { v: -1, label: 'Green hearts', heart: true }, { v: 5, label: '5 lines' }, { v: 4, label: '4' }, { v: 3, label: '3' }, { v: 2, label: '2' }, { v: 1, label: '1' }, { v: 0, label: 'None' }];
+    var filters = fdefs.map(function (f) {
+      var sel = f.v === filter;
+      var on = f.heart ? GREEN : '#111111';
+      return { label: f.label, heart: !!f.heart, heartColor: sel ? '#FFFFFF' : GREEN, pressed: sel ? 'true' : 'false', border: on, bg: sel ? on : '#FFFFFF', color: sel ? '#FFFFFF' : on, pick: function () { self.setState({ filter: f.v }); } };
+    });
+    var max = Math.max.apply(null, src.counts);
+    var dist = [5, 4, 3, 2, 1].map(function (n) {
+      var c = src.counts[n - 1];
+      return { label: n + (n === 1 ? ' line' : ' lines'), count: c, width: Math.max(3, Math.round(c / max * 100)) + '%', color: colors[n] };
+    });
+
+    var tr = src.trend;
+    var N = 30, L = 48, PW = 796;
+    var rnd = function (i) { var s = Math.sin(i * 12.9898 + tr.seed * 78.233) * 43758.5453; return s - Math.floor(s); };
+    var dayLabel = function (d) { return d <= 10 ? 'Nov. ' + (20 + d) : 'Dec. ' + (d - 10); };
+    var H = [], G = [];
+    for (var d = 0; d < N; d++) {
+      var h = tr.hb * (0.8 + 0.4 * rnd(d)), g = tr.gb * (0.85 + 0.3 * rnd(d + 50));
+      tr.ev.forEach(function (e) {
+        if (d >= e[0]) {
+          var v = e[3] * Math.exp(-(d - e[0]) / e[4]);
+          if (e[1] === 'neg') h += v; else g += v;
+        }
+      });
+      H.push(Math.round(h)); G.push(Math.round(g));
+    }
+    var nice = function (m) { var p = Math.pow(10, Math.floor(Math.log10(m))); var f = m / p; var st = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]; for (var i = 0; i < st.length; i++) { if (f <= st[i]) return st[i] * p; } return 10 * p; };
+    var hMax = nice(Math.max.apply(null, H)), gMax = nice(Math.max.apply(null, G));
+    var X = function (d) { return L + d * PW / (N - 1); };
+    var YH = function (v) { return 224 - v / hMax * 172; };
+    var YG = function (v) { return 332 - v / gMax * 66; };
+    var line = function (arr, Y) { return arr.map(function (v, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); }).join(' '); };
+    var dot = function (x, y, r) { return 'M' + (x - r).toFixed(1) + ' ' + y.toFixed(1) + ' a' + r + ' ' + r + ' 0 1 0 ' + (2 * r) + ' 0 a' + r + ' ' + r + ' 0 1 0 ' + (-2 * r) + ' 0 '; };
+    var fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+    var negMarks = '', posMarks = '', peaks = '', gPeaks = '';
+    var events = tr.ev.map(function (e, i) {
+      var neg = e[1] === 'neg', arr = neg ? H : G, before = 0, cnt = 0;
+      for (var k = Math.max(0, e[0] - 7); k < e[0]; k++) { before += arr[k]; cnt++; }
+      before = before / Math.max(1, cnt);
+      var after = (arr[e[0]] + arr[Math.min(N - 1, e[0] + 1)]) / 2;
+      var pct = Math.round((after / before - 1) * 100);
+      var x = X(e[0]);
+      if (neg) { negMarks += 'M' + x.toFixed(1) + ' 28 V 332 '; peaks += dot(x, YH(H[e[0]]), 5); }
+      else { posMarks += 'M' + x.toFixed(1) + ' 28 V 332 '; gPeaks += dot(x, YG(G[e[0]]), 5); }
+      return {
+        n: i + 1, d: e[0], date: dayLabel(e[0]), label: e[2], color: neg ? '#C8102E' : '#1E7A46',
+        kindLabel: neg ? 'negative wave' : 'positive wave',
+        impact: (neg ? 'Messages with a red line: ' : 'Green hearts: ') + '+' + fmt(pct) + '% in 48 hours · peak of ' + fmt(arr[e[0]]) + ' on ' + dayLabel(e[0]),
+        left: (x / 860 * 100).toFixed(2) + '%'
+      };
+    });
+    var hv = this.state.hover;
+    var has = hv !== null && hv !== undefined;
+    var evAt = function (d) { return events.filter(function (e) { return e.d === d; }).map(function (e) { return e.n + '. ' + e.label; }).join(' · '); };
+    var chart = {
+      aria: 'Messages with a red line and green hearts per day, from November 20 to December 19. ' + events.map(function (e) { return e.date + ': ' + e.label + ', ' + e.impact; }).join('. '),
+      hMax: fmt(hMax), hMid: fmt(hMax / 2), gMax: fmt(gMax),
+      hLine: line(H, YH), hArea: line(H, YH) + ' L' + X(N - 1) + ' 224 L' + L + ' 224 Z',
+      gLine: line(G, YG), gArea: line(G, YG) + ' L' + X(N - 1) + ' 332 L' + L + ' 332 Z',
+      negMarks: negMarks || 'M0 0', posMarks: posMarks || 'M0 0', peaks: peaks || 'M0 0', gPeaks: gPeaks || 'M0 0',
+      x0: dayLabel(0), x1: dayLabel(10), x2: dayLabel(20), x3: dayLabel(29),
+      badges: events, events: events,
+      hoverX: has ? X(hv) : 0, hoverOpacity: has ? 1 : 0,
+      hoverDots: has ? dot(X(hv), YH(H[hv]), 4) + dot(X(hv), YG(G[hv]), 4) : 'M0 0',
+      hasTip: has,
+      tipLeft: has ? (X(hv) / 860 * 100).toFixed(2) + '%' : '0%',
+      tipShift: has && hv > 18 ? 'calc(-100% - 12px)' : '12px',
+      tipDate: has ? dayLabel(hv) : '', tipH: has ? fmt(H[hv]) : '', tipG: has ? fmt(G[hv]) : '',
+      tipHasEvent: has && !!evAt(hv), tipEvent: has ? evAt(hv) : '',
+      rows: H.map(function (v, i) { return { date: dayLabel(i), h: fmt(v), g: fmt(G[i]), ev: evAt(i) }; }),
+      onMove: function (e) {
+        var r = e.currentTarget.getBoundingClientRect();
+        var vx = (e.clientX - r.left) / r.width * 860;
+        var d = Math.round((vx - L) / PW * (N - 1));
+        d = Math.max(0, Math.min(N - 1, d));
+        if (d !== self.state.hover) self.setState({ hover: d });
+      },
+      onLeave: function () { self.setState({ hover: null }); }
+    };
+    var pst = this.state.parades;
+    var pdefs = [
+      { id: 'parents', title: 'Notify my parents', text: 'A text to your parents from level 3. They see the level and the action taken, not your other messages.' },
+      { id: 'ecole', title: 'Report to the school', text: 'A report to the principal or the special education technician, following the school’s anti-bullying plan.' },
+      { id: 'soutien', title: 'Support message for you', text: 'After a hurtful message, Red Line writes you a kind note.', preview: '“What you received is not acceptable, and it’s not your fault. Your parents know. If you want to talk to someone right now: Tel-jeunes, 1-800-263-2266.”' },
+      { id: 'reponse', title: 'Calm reply to the author', text: 'Signed by Red Line, never in your name. Sent only if your parents approve.', preview: '“This message has been flagged by Red Line and saved. Bullying has consequences. You can still choose to stop.”' }
+    ];
+    var parades = pdefs.map(function (d) {
+      var on = !!pst[d.id];
+      return Object.assign({}, d, {
+        checked: on ? 'true' : 'false', state: on ? 'On' : 'Off',
+        bg: on ? '#C8102E' : '#FFFFFF', color: on ? '#FFFFFF' : '#111111', border: on ? '#C8102E' : '#111111',
+        hasPreview: on && !!d.preview,
+        toggle: function () {
+          var next = Object.assign({}, self.state.parades);
+          next[d.id] = !next[d.id];
+          self.setState({ parades: next });
+        }
+      });
+    });
+    return {
+      paused: !!this.state.paused, notPaused: !this.state.paused, pausePressed: this.state.paused ? 'true' : 'false',
+      pauseLabel: this.state.paused ? 'Pause on' : 'Pause mode', pauseBg: this.state.paused ? '#111111' : '#FFFFFF', pauseColor: this.state.paused ? '#FFFFFF' : '#111111',
+      togglePause: function () { self.setState({ paused: !self.state.paused }); },
+      pauseHearts: function () { self.setState({ paused: false, filter: -1, cat: null }); },
+      p: p, chart: chart, personas: personas, items: items, cats: cats, noItems: items.length === 0,
+      resetFilters: function () { self.setState({ filter: 'all', cat: null }); }, filters: filters, dist: dist, parades: parades,
+      showHearts: function () { self.setState({ filter: -1 }); }
+    };
+  }
+}
+DC.mount(Component);
+</script>
+</body>
+</html>
